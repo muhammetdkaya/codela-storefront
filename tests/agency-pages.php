@@ -276,9 +276,16 @@ $contact_bento_real = $contact_bento;
 $contact_bento_real['public_email'] = 'hello@example.org';
 $contact_bento_real['whatsapp_phone'] = '+90 555 123 45 67';
 $contact_bento_real_html = codela_sf_section_agency_contact_bento( $contact_bento_real );
-agency_page_check( str_contains( $contact_bento_real_html, 'data-agency-copy-email' ) &&
-    ! str_contains( $contact_bento_real_html, 'wa.me/' ),
-    'Configured email is retained in the message sheet; no extra WhatsApp row' );
+agency_page_check( str_contains( $contact_bento_real_html, 'mailto:hello@example.org' ) &&
+    str_contains( $contact_bento_real_html, 'https://wa.me/905551234567?text=' ) &&
+    str_contains( $contact_bento_real_html, 'data-agency-copy-email' ),
+    'Explicit editor email and WhatsApp override shared values; missing telephone keeps message fallback' );
+$contact_bento_real['contact_phone'] = '+90 212 111 22 33';
+$contact_bento_real['map_coordinates'] = '41.12, 29.34';
+$contact_bento_real['studio_name'] = 'Test studio';
+$contact_bento_real['studio_hours'] = 'Weekdays';
+$contact_bento_real_html = codela_sf_section_agency_contact_bento( $contact_bento_real );
+agency_page_check( str_contains( $contact_bento_real_html, 'tel:+902121112233' ) && str_contains( $contact_bento_real_html, '&amp;marker=41.12%2C29.34' ) && str_contains( $contact_bento_real_html, 'Test studio' ) && str_contains( $contact_bento_real_html, 'Weekdays' ), 'Editor telephone, studio, hours and map render correctly' );
 if ( in_array( '--render=contact-configured', $argv, true ) ) {
     $GLOBALS['public_contact_fixture'] = ['phone'=>'+905551234567','whatsapp'=>'+905551234567','email'=>'hello@example.test','area_lat'=>'41.1','area_lon'=>'28.8','district'=>'Başakşehir'];
     $GLOBALS['agency_state'] = ['done'=>true,'pages'=>['home'=>2]];

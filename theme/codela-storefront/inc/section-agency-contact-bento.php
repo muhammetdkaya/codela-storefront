@@ -15,6 +15,7 @@ function codela_sf_section_agency_contact_bento( array $data, string $type = '' 
     $studio = trim( (string) ( $data['studio_name'] ?? '' ) ) ?: 'Codela Stüdyo';
     $studio_hours = trim( (string) ( $data['studio_hours'] ?? '' ) );
     $public_contact = codela_sf_section_public_contact( $data );
+    $email = $public_contact['email'];
     $project = codela_sf_agency_project_url();
     $form_id = codela_sf_agency_dom_id( 'sf-agency-contact-form' );
     $source = codela_sf_agency_form_context( 'agency-contact-bento', $data );
