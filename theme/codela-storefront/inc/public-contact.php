@@ -5,6 +5,22 @@ function codela_sf_public_contact(): array {
     $defaults = [ 'phone' => '', 'whatsapp' => '', 'email' => '', 'street' => '', 'district' => '', 'region' => '', 'country' => '', 'area_lat' => '', 'area_lon' => '' ];
     return function_exists( 'codela_public_contact' ) ? array_merge( $defaults, codela_public_contact() ) : $defaults;
 }
+/** Section overrides are public and explicit; never change site-wide or billing data. */
+function codela_sf_section_public_contact( array $data ): array {
+    $contact = codela_sf_public_contact();
+    foreach ( [ 'contact_phone' => 'phone', 'whatsapp_phone' => 'whatsapp' ] as $field => $key ) {
+        $raw = $data[ $field ] ?? '';
+        if ( ! is_string( $raw ) || '' === trim( $raw ) ) { continue; }
+        $number = preg_replace( '/[\\s().-]+/', '', trim( $raw ) );
+        if ( 'whatsapp' === $key && 0 !== strpos( $number, '+' ) && preg_match( '/^[1-9][0-9]{9,14}$/D', $number ) ) {
+            $number = '+' . $number;
+        }
+        if ( preg_match( '/^\\+[1-9][0-9]{7,14}$/D', $number ) ) { $contact[ $key ] = $number; }
+    }
+    $email = $data['public_email'] ?? '';
+    if ( is_string( $email ) && filter_var( $email, FILTER_VALIDATE_EMAIL ) ) { $contact['email'] = $email; }
+    return $contact;
+}
 function codela_sf_contact_href( string $kind, array $contact ): string {
     if ( 'phone' === $kind && $contact['phone'] ) { return 'tel:' . $contact['phone']; }
     if ( 'whatsapp' === $kind && $contact['whatsapp'] ) { return 'https://wa.me/' . ltrim( $contact['whatsapp'], '+' ); }

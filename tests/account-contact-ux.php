@@ -66,4 +66,12 @@ check($render($raw, [], $instance)===$raw,'Password protected page never exposes
 $GLOBALS['password_required']=false;
 $GLOBALS['is_admin']=true;
 check($render($raw, [], $instance)===$raw,'Editor retains original page HTML');
+
+require_once __DIR__.'/../theme/codela-storefront/inc/public-contact.php';
+function codela_public_contact(){return ['phone'=>'+902125551234','whatsapp'=>'+905551234567','email'=>'general@example.test'];}
+$local = codela_sf_section_public_contact(['contact_phone'=>'+90 212 111 2233','whatsapp_phone'=>'+90 555 222 3344','public_email'=>'page@example.test']);
+check($local['phone']==='+902121112233' && $local['whatsapp']==='+905552223344' && $local['email']==='page@example.test','Section contact fields override shared defaults');
+check(codela_sf_section_public_contact(['public_email'=>'invalid','contact_phone'=>'javascript:bad'])===codela_sf_public_contact(),'Invalid page fields retain shared defaults');
+check(codela_sf_section_public_contact([])===codela_sf_public_contact(),'Blank page fields inherit shared defaults');
+check(codela_sf_public_contact()['email']==='general@example.test','Page overrides do not change shared contact');
 echo "Account-only public login and validated Contact page rendering: passed.\n";
