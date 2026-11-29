@@ -12,9 +12,10 @@ function codela_sf_section_agency_contact_bento( array $data, string $type = '' 
     $title = trim( (string) ( $data['title'] ?? '' ) );
     if ( '' === $title ) { return ''; }
     $lead = trim( (string) ( $data['description'] ?? '' ) );
-    $email = (string) ( $data['public_email'] ?? '' );
-    $studio = 'Codela Stüdyo';
-    $public_contact = codela_sf_public_contact();
+    $studio = trim( (string) ( $data['studio_name'] ?? '' ) ) ?: 'Codela Stüdyo';
+    $studio_hours = trim( (string) ( $data['studio_hours'] ?? '' ) );
+    $public_contact = codela_sf_section_public_contact( $data );
+    $email = $public_contact['email'];
     $project = codela_sf_agency_project_url();
     $form_id = codela_sf_agency_dom_id( 'sf-agency-contact-form' );
     $source = codela_sf_agency_form_context( 'agency-contact-bento', $data );
@@ -43,7 +44,10 @@ function codela_sf_section_agency_contact_bento( array $data, string $type = '' 
     $id = codela_sf_agency_dom_id( 'cdl-contact-' . sanitize_html_class( (string) ( $data['id'] ?? 'agency' ) ) );
     // Public map configuration is explicit page metadata, never visitor location
     // or a private WooCommerce billing/store address.
-    $map_point = codela_sf_contact_map_point( function_exists( 'get_queried_object_id' ) && function_exists( 'get_post_meta' ) ? get_post_meta( get_queried_object_id(), 'codela_contact_map_coordinates', true ) : '' );
+    $map_point = codela_sf_contact_map_point( $data['map_coordinates'] ?? '' );
+    if ( ! $map_point ) {
+        $map_point = codela_sf_contact_map_point( function_exists( 'get_queried_object_id' ) && function_exists( 'get_post_meta' ) ? get_post_meta( get_queried_object_id(), 'codela_contact_map_coordinates', true ) : '' );
+    }
     // Explicit page coordinates override the shared public contact point.
     $area_point = codela_sf_contact_map_point( $public_contact['area_lat'] . ',' . $public_contact['area_lon'] );
     $map_center = $map_point ?: $area_point;
@@ -76,7 +80,7 @@ function codela_sf_section_agency_contact_bento( array $data, string $type = '' 
               <div class="cdl-contact__map-scrim" aria-hidden="true"></div>
               <div class="cdl-contact__map-overlay">
                 <div class="cdl-contact__map-bottom">
-                  <a href="<?php echo esc_url( $map_link ); ?>" class="cdl-contact__map-location" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $studio . ' — haritada aç' ); ?>"><strong><?php echo esc_html( $studio ); ?></strong><small><?php echo $map_center ? esc_html( $public_contact['district'] ?: 'İstanbul' ) : 'İstanbul · Online çalışma'; ?></small></a>
+                  <a href="<?php echo esc_url( $map_link ); ?>" class="cdl-contact__map-location" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $studio . ' — haritada aç' ); ?>"><strong><?php echo esc_html( $studio ); ?></strong><small><?php echo $map_center ? esc_html( $studio_hours ?: ( $public_contact['district'] ?: 'İstanbul' ) ) : 'İstanbul · Online çalışma'; ?></small></a>
                 </div>
               </div>
               <a class="cdl-contact__map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
