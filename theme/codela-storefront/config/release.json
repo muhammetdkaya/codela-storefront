@@ -6,8 +6,7 @@
     "codela": "1.2.35"
   },
   "changes": [
-    "Ajans proje başlatma: onaylı paket adları, KDV hariç fiyatlar ve ek kapsamlar; yazılım başlangıç tutarı ve aylık bakım ayrımı; özelleştirilmiş ayarlar korunur.",
-    "Ajans blog: kompakt mobil yazı listesi, tek satır kayan kategoriler, sade okuma bağlantısı, Türkçe tarih ve dengeli yazı detayları. Ticaret görünümü korunur."
+    "İletişim sayfasındaki telefon, WhatsApp, e-posta, stüdyo ve harita alanları genel işletme bilgileriyle uyumlu çalışır."
   ],
   "woocommerce_optional": true
 }
