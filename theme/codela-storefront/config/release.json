@@ -6,7 +6,7 @@
     "codela": "1.2.35"
   },
   "changes": [
-    "İletişim sayfasındaki telefon, WhatsApp, e-posta, stüdyo ve harita alanları genel işletme bilgileriyle uyumlu çalışır."
+    "Ajans üst menüsünde Codela logosunun mavi noktası kehribar rengine çevrildi."
   ],
   "woocommerce_optional": true
 }
