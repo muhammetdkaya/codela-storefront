@@ -6,7 +6,7 @@
     "codela": "1.2.35"
   },
   "changes": [
-    "Ajans site menüsünde yetkili Brain çalışma alanı bağlantısı; ortak header yüzeyleri ve navigasyon."
+    "Ajans ve Brain için onaylı ortak cam yüzeyi, logo ve ikon kaynağı; yöneticiye özel çalışma alanı navigasyonu."
   ],
   "woocommerce_optional": true
 }
