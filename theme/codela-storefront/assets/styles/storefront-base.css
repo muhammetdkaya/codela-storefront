@@ -1682,7 +1682,6 @@ body.admin-bar{--sf-header-offset:32px}
   left:7px;width:14px;transform:translateY(4px);
 }
 
-
 /* Source: styles/components.css */
 /* Native Woo Button adapters apply only to theme content, including account=theme. */
 /* Woo guest submit controls consume this same Button primitive without template overrides.
