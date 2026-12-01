@@ -124,8 +124,6 @@ function codela_sf_header(): string {
     // Keep native Woo document controls; editorial Agency pages use a single
     // approved Codela mark and Account/Menu header composition.
     $agency_header = codela_sf_uses_agency_header( $settings );
-    // Only the plugin decides whether this session may enter its workspace.
-    $workspace_links = $agency_navigation && function_exists( 'codela_workspace_links' ) ? codela_workspace_links( 'site' ) : [];
     $show_mobile_dock = ( $commerce_available || $account_available ) && ! $checkout_page && ! in_array( $settings['mobile_dock_enabled'] ?? true, [ false, 0, '0', '' ], true );
     // Checkout is a full page without the mobile dock, but uses the same
     // compact mobile header layout as pages with the dock enabled.
@@ -241,8 +239,8 @@ function codela_sf_header(): string {
             <button type="button" class="sf-dock-handle" tabindex="-1" aria-hidden="true" aria-label="<?php esc_attr_e( 'Show navigation', 'codela-storefront' ); ?>"></button>
         </nav>
         <?php endif; ?>
-        <dialog class="sf-panel" id="sf-panel" aria-labelledby="sf-panel-title">
-            <div class="sf-panel-top"><h2 id="sf-panel-title" tabindex="-1"></h2><span class="sf-panel-app-title sf-panel-app-title--account sf-ui-surface" aria-hidden="true"><?php echo codela_sf_icon( 'user-round' ); ?><?php esc_html_e( 'My account', 'codela-storefront' ); ?></span><span class="sf-panel-app-title sf-panel-app-title--cart sf-ui-surface" aria-hidden="true"><?php echo codela_sf_icon( 'shopping-bag' ); ?><?php esc_html_e( 'Cart', 'codela-storefront' ); ?></span><?php echo codela_sf_ui_icon_button( 'x', __( 'Close', 'codela-storefront' ), [ 'variant' => 'soft', 'class' => 'sf-close', 'attributes' => [ 'data-wp-on--click' => 'actions.close' ] ] ); ?></div>
+        <dialog class="sf-panel<?php echo $agency_navigation && defined( 'CODELA_VERSION' ) && version_compare( CODELA_VERSION, '1.2.62', '>=' ) && wp_style_is( 'codela-agency-materials', 'enqueued' ) ? ' cdl-agency-menu' : ''; ?>" id="sf-panel" aria-labelledby="sf-panel-title">
+            <div class="sf-panel-top"><h2 id="sf-panel-title" tabindex="-1"></h2><span class="sf-panel-app-title sf-panel-app-title--account sf-ui-surface" aria-hidden="true"><?php echo codela_sf_icon( 'user-round' ); ?><?php esc_html_e( 'My account', 'codela-storefront' ); ?></span><span class="sf-panel-app-title sf-panel-app-title--cart sf-ui-surface" aria-hidden="true"><?php echo codela_sf_icon( 'shopping-bag' ); ?><?php esc_html_e( 'Cart', 'codela-storefront' ); ?></span><?php echo codela_sf_ui_icon_button( 'x', __( 'Close', 'codela-storefront' ), [ 'variant' => 'soft', 'class' => 'sf-close cdl-agency-menu-close', 'attributes' => [ 'data-wp-on--click' => 'actions.close' ] ] ); ?></div>
             <section class="sf-panel-body" id="sf-menu" hidden><?php if ( $commerce_available && ! $agency_navigation && ( ! $show_mobile_dock || $product_page ) ) : ?><nav class="sf-menu-tools<?php echo $product_page && $show_mobile_dock ? ' sf-menu-tools--product-mobile' : ''; ?>" aria-label="<?php esc_attr_e( 'Store tools', 'codela-storefront' ); ?>">
                 <?php echo codela_sf_ui_icon_button( 'search', __( 'Search', 'codela-storefront' ), [ 'variant' => 'soft', 'href' => add_query_arg( [ 's' => '', 'post_type' => 'product' ], home_url( '/' ) ), 'attributes' => [ 'data-wp-on--click' => 'actions.search', 'data-panel' => 'search', 'aria-haspopup' => 'dialog', 'aria-expanded' => 'false' ] ] ); ?>
                 <?php echo codela_sf_ui_icon_button( 'user-round', __( 'My account', 'codela-storefront' ), [ 'variant' => 'soft', 'href' => codela_sf_account_url(), 'attributes' => $guest_overlay ? [ 'data-wp-on--click' => 'actions.account', 'data-panel' => 'account', 'aria-haspopup' => 'dialog', 'aria-expanded' => 'false' ] : [] ] ); ?>
@@ -254,7 +252,7 @@ function codela_sf_header(): string {
                             <?php if ( $account_available ) : ?><a class="sf-editorial-menu-account" href="<?php echo esc_url( codela_sf_account_url() ); ?>"><?php esc_html_e( 'My account', 'codela-storefront' ); ?><span aria-hidden="true">→</span><?php endif; ?>
                         </div>
                     </aside>
-                <?php endif; ?><div class="sf-menu-secondary"><?php foreach ( $workspace_links as $workspace_link ) : ?><a class="sf-workspace-link" href="<?php echo esc_url( $workspace_link['url'] ); ?>" data-sf-full-navigation="1"><?php echo esc_html( $workspace_link['label'] ); ?><?php echo codela_sf_icon( 'arrow-right' ); ?></a><?php endforeach; ?><?php if ( get_privacy_policy_url() ) { ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( 'Privacy', 'codela-storefront' ); ?></a><?php } ?></div></section>
+                <?php endif; ?><div class="sf-menu-secondary"><?php if ( get_privacy_policy_url() ) { ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( 'Privacy', 'codela-storefront' ); ?></a><?php } ?></div></section>
             <?php if ( $guest_overlay ) : ?>
             <section class="sf-panel-body sf-account-body" id="sf-account" hidden>
                 <?php if ( $agency_navigation && function_exists( 'codela_sf_guest_auth_lazy_allowed' ) && codela_sf_guest_auth_lazy_allowed() ) : ?>

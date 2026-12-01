@@ -502,7 +502,7 @@ body.admin-bar{--sf-header-offset:32px}
 /* A dialog occupies the browser top layer, so an X at its own rightmost 44px
    slot is aligned to the Menu icon beneath rather than centered in a new row.
    The toolbar starts at the same fixed-header top/safe-area origin. */
-.sf-shell.has-agency-profile #sf-panel:is(.is-menu-panel,.is-account-panel){
+.sf-shell.has-agency-profile #sf-panel:not(.cdl-agency-menu):is(.is-menu-panel,.is-account-panel){
   --sf-ui-page:#09090d;
   --sf-ui-ink:#f4f3f7;
   --sf-ui-control-ink:#f4f3f7;
@@ -528,12 +528,14 @@ body.admin-bar{--sf-header-offset:32px}
   width:44px;height:44px;min-width:44px;min-height:44px;
   flex:none;margin:0;padding:0;
   align-items:center;justify-content:center;
+  z-index:4;
+}
+.sf-shell.has-agency-header #sf-panel:not(.cdl-agency-menu):is(.is-menu-panel,.is-account-panel) .sf-panel-top .sf-close{
   color:#f4f3f7!important;border:1px solid rgba(255,255,255,.18)!important;
   border-radius:999px;background:rgba(34,34,36,.72)!important;
   -webkit-backdrop-filter:blur(20px) saturate(160%) brightness(.92);
   backdrop-filter:blur(20px) saturate(160%) brightness(.92);
   box-shadow:0 6px 18px -6px rgba(0,0,0,.24)!important;
-  z-index:4;
 }
 .sf-shell.has-agency-header #sf-panel:is(.is-menu-panel,.is-account-panel) .sf-panel-top .sf-close .sf-icon{
   filter:brightness(0) invert(1)!important;
@@ -590,6 +592,3 @@ body.admin-bar{--sf-header-offset:32px}
   left:7px;width:14px;transform:translateY(4px);
 }
 
-/* Workspace shortcut is outside the public site menu tree. */
-.sf-shell.has-agency-profile #sf-menu .sf-workspace-link {display:inline-flex;align-items:center;gap:10px;color:var(--cdl-agency-accent,#d6a676);font-weight:600;text-decoration:none}
-.sf-workspace-link .sf-icon{width:18px;height:18px}
