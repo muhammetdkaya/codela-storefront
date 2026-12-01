@@ -69,8 +69,19 @@ function wc_get_template( $name ) {
 }
 require __DIR__.'/../theme/codela-storefront/inc/account.php';
 if (getenv('FIXTURE_CATALOG')) { require __DIR__.'/catalog-filter-fixture.php'; }
+// Simulate only the plugin navigation contract; real route permissions are tested in Codela.
+function codela_workspace_links($context='site') {
+    return $context==='site' && is_user_logged_in() && getenv('FIXTURE_BRAIN_ADMIN')==='1'
+        ? ['brain'=>['label'=>'Codela Brain','url'=>home_url('/brain/')]] : [];
+}
 require __DIR__.'/../theme/codela-storefront/inc/render.php';
 $header = codela_sf_header();
+if ( getenv('FIXTURE_EXPERIENCE') === 'agency' ) {
+    $expected_workspace = getenv('FIXTURE_LOGGED_IN') === '1' && getenv('FIXTURE_BRAIN_ADMIN') === '1';
+    if ( str_contains($header, 'class="sf-workspace-link"') !== $expected_workspace ) {
+        throw new RuntimeException('Workspace shortcut must reflect the shared authorization result');
+    }
+}
 if ( getenv('FIXTURE_CUSTOM_LOGO') === '1' && getenv('FIXTURE_EXPERIENCE') !== 'agency' && is_front_page() && !is_product() && !is_checkout() ) {
     if ( !str_contains($header, 'class="custom-logo"') || str_contains($header, 'class="sf-agency-header-wordmark"') ) {
         throw new RuntimeException('Commerce header must show the custom logo without a duplicate site name');

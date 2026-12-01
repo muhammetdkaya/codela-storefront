@@ -63,7 +63,10 @@ function codela_sf_glass_v2_enabled(): bool {
 require_once get_template_directory() . '/inc/presentation.php';
 add_filter( 'body_class', static function( $classes ) {
     if ( 'editorial' === codela_sf_presentation( 'account' ) ) { $classes[] = 'sf-account-editorial'; }
-    if ( codela_sf_glass_v2_enabled() ) { $classes[] = 'sf-glass-v2'; }
+    if ( codela_sf_glass_v2_enabled() ) {
+        $classes[] = 'sf-glass-v2';
+        if ( wp_style_is( 'codela-agency-materials', 'enqueued' ) ) { $classes[] = 'cdl-shared-agency'; }
+    }
     $settings = function_exists( 'codela_theme_settings' ) ? codela_theme_settings() : [];
     if ( 'agency' === ( $settings['site_experience'] ?? 'commerce' ) ) { $classes[] = 'sf-site-agency'; }
     return $classes;
@@ -621,6 +624,9 @@ add_action( 'wp_enqueue_scripts', static function() {
                 $dependencies,
                 codela_sf_style_version()
             );
+            if ( function_exists( 'codela_agency_materials_enqueue' ) ) {
+                codela_agency_materials_enqueue( [ 'codela-storefront-agency-glass' ] );
+            }
         }
     }
 }, 100 );

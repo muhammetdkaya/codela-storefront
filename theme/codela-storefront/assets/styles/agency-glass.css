@@ -13,7 +13,8 @@
  * One backdrop-filter per translucent surface; no Canvas, false background
  * capture, duplicate header, external library or ongoing render loop.
  */
-body.sf-glass-v2{
+/* Legacy fallback for supported older plugin releases. New releases use the plugin's canonical materials. */
+body.sf-glass-v2:not(.cdl-shared-agency){
   --cdl-agency-amber:#d6a676;
   /* v0.1.371: approved Final Glass tokens from the Agency preview.
      Keep the three existing CSS paint layers and native blur. */
@@ -230,7 +231,7 @@ body.sf-glass-v2 .sf-agency-widget :is(a,button,input,textarea):focus-visible{
 
 /* One approved Final Glass 0.1.371 surface per Agency header capsule.
    Account and Menu are independent click targets, not nested glass discs. */
-body.sf-glass-v2 .sf-shell.has-agency-header .sf-header :is(
+body.sf-glass-v2:not(.cdl-shared-agency) .sf-shell.has-agency-header .sf-header :is(
  .sf-brand.sf-ui-surface,.sf-agency-header-tools.sf-ui-surface
 ){
   border:1px solid transparent!important;
