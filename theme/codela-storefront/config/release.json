@@ -6,7 +6,7 @@
     "codela": "1.2.35"
   },
   "changes": [
-    "Ajans üst menüsünde Codela logosunun mavi noktası kehribar rengine çevrildi."
+    "Ajans site menüsünde yetkili Brain çalışma alanı bağlantısı; ortak header yüzeyleri ve navigasyon."
   ],
   "woocommerce_optional": true
 }

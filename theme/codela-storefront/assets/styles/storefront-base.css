@@ -1470,7 +1470,7 @@ body.admin-bar{--sf-header-offset:32px}
   border-radius:999px;color:#f8f8fa;
 }
 .sf-shell.has-agency-header .sf-header .sf-brand.sf-ui-surface{
-  background:rgba(34,34,36,.92)!important;
+  background:var(--cdl-agency-header,rgba(34,34,36,.92))!important;
   border:1px solid rgba(255,255,255,.19);
   box-shadow:0 6px 18px -6px rgba(0,0,0,.24)!important;
 }
@@ -1493,7 +1493,7 @@ body.admin-bar{--sf-header-offset:32px}
   flex:none;min-width:0;height:50px;min-height:50px;
   gap:3px;padding:2px 3px;box-sizing:border-box;
   border:1px solid rgba(255,255,255,.19);border-radius:999px;
-  background:rgba(34,34,36,.92)!important;color:#f8f8fa;
+  background:var(--cdl-agency-header,rgba(34,34,36,.92))!important;color:#f8f8fa;
   box-shadow:0 6px 18px -6px rgba(0,0,0,.24)!important;
 }
 .sf-shell.has-agency-header .sf-header .sf-agency-header-tools .sf-actions,
@@ -1681,6 +1681,10 @@ body.admin-bar{--sf-header-offset:32px}
 .sf-shell.has-agency-header .sf-header .sf-agency-header-tools .sf-menu-trigger:not([aria-expanded="true"]) .sf-menu-mark>span:last-child{
   left:7px;width:14px;transform:translateY(4px);
 }
+
+/* Workspace shortcut is outside the public site menu tree. */
+.sf-shell.has-agency-profile #sf-menu .sf-workspace-link {display:inline-flex;align-items:center;gap:10px;color:var(--cdl-agency-accent,#d6a676);font-weight:600;text-decoration:none}
+.sf-workspace-link .sf-icon{width:18px;height:18px}
 
 /* Source: styles/components.css */
 /* Native Woo Button adapters apply only to theme content, including account=theme. */
