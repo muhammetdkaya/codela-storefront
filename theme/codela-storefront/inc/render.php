@@ -120,6 +120,8 @@ function codela_sf_header(): string {
     // Keep native Woo document controls; editorial Agency pages use a single
     // approved Codela mark and Account/Menu header composition.
     $agency_header = codela_sf_uses_agency_header( $settings );
+    // Only the plugin decides whether this session may enter its workspace.
+    $workspace_links = $agency_navigation && function_exists( 'codela_workspace_links' ) ? codela_workspace_links( 'site' ) : [];
     $show_mobile_dock = ( $commerce_available || $account_available ) && ! $checkout_page && ! in_array( $settings['mobile_dock_enabled'] ?? true, [ false, 0, '0', '' ], true );
     // Checkout is a full page without the mobile dock, but uses the same
     // compact mobile header layout as pages with the dock enabled.
@@ -248,7 +250,7 @@ function codela_sf_header(): string {
                             <?php if ( $account_available ) : ?><a class="sf-editorial-menu-account" href="<?php echo esc_url( codela_sf_account_url() ); ?>"><?php esc_html_e( 'My account', 'codela-storefront' ); ?><span aria-hidden="true">→</span><?php endif; ?>
                         </div>
                     </aside>
-                <?php endif; ?><div class="sf-menu-secondary"><?php if ( get_privacy_policy_url() ) { ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( 'Privacy', 'codela-storefront' ); ?></a><?php } ?></div></section>
+                <?php endif; ?><div class="sf-menu-secondary"><?php foreach ( $workspace_links as $workspace_link ) : ?><a class="sf-workspace-link" href="<?php echo esc_url( $workspace_link['url'] ); ?>" data-sf-full-navigation="1"><?php echo esc_html( $workspace_link['label'] ); ?><?php echo codela_sf_icon( 'arrow-right' ); ?></a><?php endforeach; ?><?php if ( get_privacy_policy_url() ) { ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( 'Privacy', 'codela-storefront' ); ?></a><?php } ?></div></section>
             <?php if ( $guest_overlay ) : ?>
             <section class="sf-panel-body sf-account-body" id="sf-account" hidden>
                 <?php if ( $agency_navigation && function_exists( 'codela_sf_guest_auth_lazy_allowed' ) && codela_sf_guest_auth_lazy_allowed() ) : ?>

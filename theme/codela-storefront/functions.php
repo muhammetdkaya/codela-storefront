@@ -573,7 +573,7 @@ add_action( 'wp_enqueue_scripts', function() {
     }
     if ( function_exists( 'codela_storefront_design_enqueue' ) ) { codela_storefront_design_enqueue( 'codela-storefront-theme' ); }
     $accent = class_exists( '\Codela\Includes\StoreAppearance' ) ? \Codela\Includes\StoreAppearance::get_accent_color() : '#720eec';
-    wp_add_inline_style( 'codela-storefront-theme', ':root{--sf-accent:' . $accent . ';}' );
+    wp_add_inline_style( 'codela-storefront-theme', ':root{--sf-accent:' . $accent . ';}' . ( function_exists( 'codela_workspace_design_css' ) ? codela_workspace_design_css() : '' ) );
 } );
 
 
