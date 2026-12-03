@@ -59,3 +59,6 @@
  .sf-section--hero>.sf-section-gallery-controls{right:16px;bottom:calc(20px + var(--sf-hero-bottom-reserve));grid-template-columns:1fr;gap:2px}
  .sf-section--hero .sf-hero-progress{width:72px}
 }
+
+/* A two-card info group fills the existing content grid without a vacant third column. */
+@media(min-width:701px){.sf-section--info .sf-content-cards:has(> .sf-content-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}

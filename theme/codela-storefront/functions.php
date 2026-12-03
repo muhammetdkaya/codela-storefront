@@ -24,6 +24,7 @@ add_action( 'after_setup_theme', function() {
     add_theme_support( 'codela-storefront', [ 'api' => '1.0.0' ] );
     add_theme_support( 'title-tag' );
     add_theme_support( 'codela-page-sections', [ 'api' => '1.0.0' ] );
+    add_theme_support( 'codela-info-card-links' );
     add_theme_support( 'post-thumbnails' );
     add_theme_support( 'custom-logo', [ 'height' => 80, 'width' => 240, 'flex-width' => true, 'flex-height' => true ] );
     register_nav_menus( [ 'primary' => __( 'Main menu', 'codela-storefront' ) ] );

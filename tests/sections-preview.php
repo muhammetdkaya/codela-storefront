@@ -24,3 +24,14 @@ $caps = codela_sf_sections_capabilities();
 if ( [ 'layout' => true, 'gallery' => true, 'products' => true, 'managed' => true ] !== $caps ) { throw new RuntimeException( 'Preview must load layout, gallery and Woo assets' ); }
 echo "Queried autosave drives section capabilities and preview assets.\n";
 
+
+function esc_html( $v ) { return htmlspecialchars( (string) $v, ENT_QUOTES ); }
+function esc_attr( $v ) { return esc_html( $v ); }
+function codela_sf_ui_primary_link( $url, $label ) { return '<a href="' . esc_attr( $url ) . '">' . esc_html( $label ) . '</a>'; }
+$info = [ 'title'=>'Technology','description'=>'', 'variant'=>'grid', 'items'=>[
+    [ 'enabled'=>true, 'title'=>'Toolkit','body'=>'WooCommerce tools','button_url'=>'https://wordpress.org/plugins/codela-commerce-toolkit/','button_label'=>'View plugin' ],
+    [ 'enabled'=>true, 'title'=>'Storefront','body'=>'Theme' ],
+] ];
+$html = codela_sf_section_content( $info, 'info' );
+if ( ! str_contains( $html, 'https://wordpress.org/plugins/codela-commerce-toolkit/' ) || 2 !== substr_count( $html, '<article class="sf-content-card' ) || 1 !== substr_count( $html, '<a href=' ) ) { throw new RuntimeException( 'Info renders optional links and stays compatible with older card data' ); }
+echo "Info cards use the existing content renderer and Button contract.\n";

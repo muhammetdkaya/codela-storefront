@@ -13,7 +13,7 @@ function codela_sf_section_content( array $data, string $type, bool $first_secti
             $image = 'story' === $type ? codela_sf_section_image( $item, $first_section && '' === $body, '(max-width:700px) 100vw, 50vw' ) : '';
             $body .= '<article class="sf-content-card' . ( $image ? ' has-image' : '' ) . '">' . $image . '<div class="sf-content-copy">';
             $body .= ( $item['title'] ? '<h3>' . esc_html( $item['title'] ) . '</h3>' : '' ) . ( $item['body'] ? '<p>' . esc_html( $item['body'] ) . '</p>' : '' );
-            if ( 'story' === $type && $item['button_url'] && $item['button_label'] ) { $body .= codela_sf_ui_primary_link( $item['button_url'], $item['button_label'] ); }
+            if ( in_array( $type, [ 'story', 'info' ], true ) && ! empty( $item['button_url'] ) && ! empty( $item['button_label'] ) ) { $body .= codela_sf_ui_primary_link( $item['button_url'], $item['button_label'] ); }
             $body .= '</div></article>';
         }
         if ( $body ) { $body = '<div class="sf-content-cards">' . $body . '</div>'; }
