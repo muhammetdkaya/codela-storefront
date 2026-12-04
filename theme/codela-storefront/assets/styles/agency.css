@@ -3029,7 +3029,7 @@ body:not(.sf-agency-mixed).home:has(.sf-shell) .sf-agency-widget--process .sf-ag
   .sf-agency-widget--info .sf-content-copy p{font-size:15px;margin-bottom:20px}
 }
 
-/* Home-only architectural technology vitrine; retain the existing stage and card contracts. */
+/* Shared architectural technology vitrine; retain the existing stage and card contracts. */
 .sf-agency-widget--technology .cdl-tech__eyebrow{display:flex;align-items:center;gap:9px;color:#a6a3ac;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
 .sf-agency-widget--technology .cdl-tech__eyebrow span{width:7px;height:7px;border-radius:50%;background:#d5a678;flex:none}
 .sf-agency-widget--technology .sf-section-inner>h2{max-width:none;margin-bottom:12px}

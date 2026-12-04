@@ -6,7 +6,7 @@ class WP_Post { public function __construct( public int $ID, public string $post
 function add_filter( ...$args ) {}
 function codela_sections_validate_root( $root ) { return true; }
 function is_wp_error( $value ) { return false; }
-function is_front_page() { return $GLOBALS['is_home_technology'] ?? false; }
+function is_front_page() { return false; }
 function is_singular( $type ) { return 'page' === $type; }
 function get_queried_object_id() { return 42; }
 function get_queried_object() { return $GLOBALS['info_page'] ?? new WP_Post( 42, 'native-text' ); }
@@ -66,14 +66,30 @@ $cases = [
 foreach ( $cases as $i => [ $blocks, $exclusive ] ) {
     $GLOBALS['info_page'] = new WP_Post( 42, json_encode( $blocks ) );
     if ( codela_sf_agency_exclusive_page( get_queried_object() ) !== $exclusive ) { throw new RuntimeException( 'Agency shell ownership changed in case ' . $i ); }
-    $GLOBALS['is_home_technology'] = 0 === $i || $i > 1;
-    $rendered = codela_sf_section_content( $info, 'info' );
-    if ( str_contains( $rendered, 'sf-agency-widget--technology' ) !== ( 0 === $i ) ) { throw new RuntimeException( 'Technology variant escaped home scope' ); }
-    if ( 0 === $i && ( 2 !== substr_count( $rendered, 'class="cdl-tech__art"' ) || 2 !== substr_count( $rendered, '<a ' ) || ! str_contains( $rendered, 'Daha fazlasını yapmak için.' ) || ! str_contains( $rendered, '/hakkimizda/' ) ) ) { throw new RuntimeException( 'Approved technology design or links missing' ); }
+    $data = $info;
+    if ( 1 === $i ) {
+        $data['title'] = 'Geliştirdiğimiz teknolojiler';
+        $data['description'] = 'WordPress ve WooCommerce için geliştirdiğimiz açık kaynaklı ürünler, tasarım ve yazılım deneyimimizi birlikte gösteriyor.';
+        $data['items'][1]['button_label'] = 'Kaynak kodu incele';
+        $data['items'][1]['button_url'] = 'https://github.com/muhammetdkaya/codela-storefront';
+    }
+    $rendered = codela_sf_section_content( $data, 'info' );
+    if ( str_contains( $rendered, 'sf-agency-widget--technology' ) !== $exclusive ) { throw new RuntimeException( 'Technology variant must be shared by both Agency pages only' ); }
+    if ( $exclusive && ( 2 !== substr_count( $rendered, 'class="cdl-tech__art"' ) || 1 !== substr_count( $rendered, '<a ' ) || 1 !== substr_count( $rendered, 'class="cdl-tech__arrow"' ) || ! str_contains( $rendered, 'https://wordpress.org/plugins/codela-commerce-toolkit/' ) || str_contains( $rendered, '/hakkimizda/' ) || str_contains( $rendered, 'github.com/muhammetdkaya/codela-storefront' ) || ! str_contains( $rendered, '<div class="cdl-tech__tile">' ) ) ) { throw new RuntimeException( 'Both pages need two illustrations, a linked plugin and a non-interactive Storefront' ); }
+    if ( 0 === $i && ! str_contains( $rendered, 'Daha fazlasını yapmak için.' ) ) { throw new RuntimeException( 'Approved home heading missing' ); }
+    if ( 1 === $i && ! str_contains( $rendered, 'Geliştirdiğimiz teknolojiler' ) ) { throw new RuntimeException( 'About content must remain editor-owned' ); }
     if ( str_contains( $rendered, 'sf-agency-widget--info' ) !== $exclusive ) { throw new RuntimeException( 'Info presentation differs from its page shell in case ' . $i ); }
     if ( 0 === $i ) { $agency_info_html = $rendered; }
 }
-echo "Agency informational cards preserve the full shell; standalone, disabled and mixed content stay isolated.\n";
+$GLOBALS['info_page'] = new WP_Post( 42, json_encode( $cases[1][0] ) );
+$custom = $info;
+$custom['items'][1]['button_url'] = '/storefront/';
+$custom['items'][1]['button_label'] = 'Temayı incele';
+if ( ! str_contains( codela_sf_section_content( $custom, 'info' ), 'href="/storefront/"' ) ) { throw new RuntimeException( 'A future editor-configured product URL must remain possible' ); }
+$generic = $info;
+$generic['items'][1]['title'] = 'Other product';
+if ( str_contains( codela_sf_section_content( $generic, 'info' ), 'sf-agency-widget--technology' ) ) { throw new RuntimeException( 'Unrelated information cards must retain their renderer' ); }
+echo "Agency technology cards share one renderer, preserve their content and omit obsolete links; unrelated information remains isolated.\n";
 if ( in_array( '--render=agency-info', $argv, true ) ) {
     ob_end_clean();
     echo '<main><div class="codela-page-layout">' . $agency_info_html . '</div></main>';
