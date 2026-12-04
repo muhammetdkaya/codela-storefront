@@ -81,7 +81,8 @@ body.sf-glass-v2 .sf-agency-widget :is(
   .cdl-service-detail__cta,
   .cdl-contact__submit,
   .cdl-project__button,
-  .sf-agency-services-cta,.sf-agency-process-next
+  .sf-agency-services-cta,.sf-agency-process-next,
+  .sf-content-copy>.sf-ui-button
 ),
 body.sf-glass-v2.sf-site-agency :is(.cdl-404-home,.sf-article-cta a,.sf-journal .sf-ui-button--secondary:not(.sf-journal-card-footer .sf-ui-button)){
   color:#fff!important;
@@ -136,7 +137,7 @@ body.sf-glass-v2 .sf-agency-widget .cdl-bento__support-action {pointer-events:no
 /* Reference bento-box: purposely near-opaque so text and imagery read well. */
 body.sf-glass-v2 .sf-agency-widget :is(
   .cdl-bento__card,.cdl-contact__card,
-  .sf-agency-process-stage
+  .sf-agency-process-stage,.sf-content-card
 ){
   border:1px solid var(--cdl-agency-bento-border);
   background:var(--cdl-agency-bento);
