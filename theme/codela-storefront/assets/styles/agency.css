@@ -3029,6 +3029,29 @@ body:not(.sf-agency-mixed).home:has(.sf-shell) .sf-agency-widget--process .sf-ag
   .sf-agency-widget--info .sf-content-copy p{font-size:15px;margin-bottom:20px}
 }
 
+/* Home-only architectural technology vitrine; retain the existing stage and card contracts. */
+.sf-agency-widget--technology .cdl-tech__eyebrow{display:flex;align-items:center;gap:9px;color:#a6a3ac;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
+.sf-agency-widget--technology .cdl-tech__eyebrow span{width:7px;height:7px;border-radius:50%;background:#d5a678;flex:none}
+.sf-agency-widget--technology .sf-section-inner>h2{max-width:none;margin-bottom:12px}
+.sf-agency-widget--technology .sf-section-inner>h2 span{color:#a9a6ae}
+.sf-agency-widget--technology .sf-section-description{max-width:48ch;margin-bottom:clamp(20px,3svh,32px)}
+.sf-agency-widget--technology .sf-content-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.sf-agency-widget--technology .cdl-tech__card{padding:0;min-height:0;border-radius:28px;background:radial-gradient(ellipse at 91% 17%,#a78b6330,transparent 54%),linear-gradient(150deg,#1a1a20,#101014 76%)}
+.sf-agency-widget--technology .cdl-tech__tile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:clamp(192px,19vw,268px);height:100%;padding:clamp(18px,2.1vw,26px);text-decoration:none!important;color:inherit}
+.sf-agency-widget--technology .cdl-tech__tile:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#141419 9%,#141419e8 33%,#14141900 78%);pointer-events:none}
+.sf-agency-widget--technology .cdl-tech__art{position:absolute;right:0;top:3%;width:48%;height:83%;z-index:-1;pointer-events:none}
+.sf-agency-widget--technology .cdl-tech__kind{display:flex;align-items:center;gap:7px;color:#d5a678;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.sf-agency-widget--technology .cdl-tech__kind:before{content:'';width:13px;height:1px;background:#d5a67880;flex:none}
+.sf-agency-widget--technology .cdl-tech__copy{width:69%;margin-top:25px;min-width:0}
+.sf-agency-widget--technology .cdl-tech__copy h3{font-size:clamp(23px,2.8vw,34px);font-weight:550;line-height:1.05;letter-spacing:-.04em;color:#f4f3f6;margin:0;overflow-wrap:anywhere}
+.sf-agency-widget--technology .cdl-tech__copy p{font-size:clamp(13px,1.1vw,15px);color:#b0acb5;line-height:1.45;max-width:27ch;margin:8px 0 0}
+.sf-agency-widget--technology .cdl-tech__arrow{position:absolute;right:clamp(15px,2vw,22px);bottom:clamp(15px,2vw,22px);width:44px;height:44px;border:1px solid #ffffff22;border-radius:50%;display:grid;place-items:center;background:#242428;color:#eee;font-size:20px}
+.sf-agency-widget--technology a.cdl-tech__tile:focus-visible{outline:2px solid #d5a678;outline-offset:-4px;border-radius:inherit}
+.sf-agency-widget--technology a.cdl-tech__tile:is(:hover,:focus-visible) .cdl-tech__arrow{border-color:#d5a678;background:#403329}
+.sf-agency-widget--technology .cdl-tech__foot{display:flex;align-items:center;gap:10px;color:#aaa7b0;font-size:12px;margin:18px 1px 0;line-height:1.4}
+.sf-agency-widget--technology .cdl-tech__foot:before{content:'';height:1px;background:#cfa57855;width:23px;flex:none}
+@media(max-width:700px){.sf-agency-widget--technology .sf-content-cards{grid-template-columns:minmax(0,1fr)}.sf-agency-widget--technology .cdl-tech__card{border-radius:25px}.sf-agency-widget--technology .cdl-tech__tile{min-height:192px}}
+@media(max-width:360px){.sf-agency-widget--technology .cdl-tech__copy{width:72%}.sf-agency-widget--technology .cdl-tech__art{width:43%}.sf-agency-widget--technology .cdl-tech__arrow{right:12px;bottom:12px}}
 /* Embedded widgets remain dark components, not a global page theme. */
 body.sf-agency-mixed .sf-agency-widget{
   --sf-agency-screen-block:auto;--sf-agency-dock-clearance:0px;min-width:0;
