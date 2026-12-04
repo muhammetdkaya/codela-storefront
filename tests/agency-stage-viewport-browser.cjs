@@ -20,23 +20,24 @@ function block(doc){
 }
 const studio=block(render('studio'));
 const bento=block(render('bento'));
+const info=block(execFileSync(process.env.PHP_BIN||'php',['tests/sections-preview.php','--render=agency-info'],{cwd:root,encoding:'utf8'}));
 const detail=block(render('detail'));
 const contact=block(render('contact-bento'));
 const project=block(render('project'));
 const processPage=block(render('process'));
 const cssFiles=['storefront-base.css','agency.css','agency-project.css'];
 function fixture(page,dock){
-  const home=page==='home';
-  const contents={home:studio+bento,detail,contact,project,process:processPage};
+  const home=page==='home'||page==='portfolio';
+  const contents={home:studio+bento,portfolio:studio+bento+info+processPage,detail,contact,project,process:processPage};
   return '<!doctype html><html lang="tr"><head><meta charset="utf-8">'
     +'<meta name="viewport" content="width=device-width,initial-scale=1">'
-    +cssFiles.map(x=>'<link rel="stylesheet" href="/theme/codela-storefront/assets/styles/'+x+'">').join('')
-    +'</head><body class="'+(home?'home':'')+'">'
+    +(page==='portfolio'?['storefront-base.css','sections.css','agency.css','agency-glass.css']:cssFiles).map(x=>'<link rel="stylesheet" href="/theme/codela-storefront/assets/styles/'+x+'">').join('')
+    +'</head><body class="'+(home?'home':'')+(page==='portfolio'?' sf-glass-v2':'')+'">'
     +'<div class="sf-shell '+(dock?'has-mobile-dock':'has-header-tools')+'">'
     +'<header class="sf-header"></header>'
     +(dock?'<nav class="sf-mobile-dock"><div class="sf-dock-surface">Dock</div></nav>':'')
     +'</div><main class="sf-content"><div class="codela-page-layout">'
-    +contents[page]+'</div></main><footer class="sf-footer"><div>codela.dev</div></footer></body></html>';
+    +contents[page]+'</div></main><footer class="sf-footer"><div>codela.dev</div></footer>'+(page==='portfolio'?'<script src="/theme/codela-storefront/assets/scripts/agency-stage-scroll.js"></script>':'')+'</body></html>';
 }
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://127.0.0.1');
@@ -48,7 +49,7 @@ const server=http.createServer((req,res)=>{
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
     res.statusCode=404;return res.end();
   }
-  res.setHeader('Content-Type',file.endsWith('.css')?'text/css':file.endsWith('.jpg')?'image/jpeg':file.endsWith('.svg')?'image/svg+xml':'text/plain');
+  res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.jpg')?'image/jpeg':file.endsWith('.svg')?'image/svg+xml':'text/plain');
   res.end(fs.readFileSync(file));
 });
 const rect=e=>{
@@ -145,6 +146,35 @@ const rect=e=>{
         await page.close();
       }
     }
+    for(const [width,height] of [[320,667],[390,844],[402,874],[1440,900],[2560,1440]]){
+      const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+      await page.goto(base+'?page=portfolio');
+      const layout=await page.evaluate(()=>{
+        const hero=document.querySelector('.codela-studio-hero').getBoundingClientRect();
+        const title=document.querySelector('.codela-studio-hero__title').getBoundingClientRect();
+        const section=document.querySelector('.sf-agency-widget--info .sf-section');
+        const cards=Array.from(section.querySelectorAll('.sf-content-card')).map(e=>({rect:e.getBoundingClientRect().toJSON(),background:getComputedStyle(e).backgroundImage}));
+        return {hero:hero.toJSON(),title:title.toJSON(),section:section.getBoundingClientRect().toJSON(),background:getComputedStyle(section).backgroundColor,
+          cards,buttons:Array.from(section.querySelectorAll('a')).map(e=>e.getBoundingClientRect().toJSON()),
+          overflow:document.documentElement.scrollWidth-innerWidth};
+      });
+      assert(layout.hero.height>=height-2,'Adding info preserves the full-screen hero');
+      assert(layout.title.top>=68,'Hero title clears the floating header');
+      assert.equal(layout.background,'rgb(9, 9, 12)','Info shares the dark page background');
+      assert.equal(layout.cards.length,2,'Two editor-owned technology cards');
+      assert(layout.cards.every(c=>c.background.includes('gradient')),'Cards share the existing Bento material');
+      assert(layout.buttons.every(b=>b.height>=44&&b.left>=18&&b.right<=width-17),'Visible CTAs stay inside the mobile gutters');
+      assert(layout.overflow<=1,'Technology cards do not introduce horizontal overflow');
+      if(width<=700)assert(layout.cards[1].rect.top>layout.cards[0].rect.bottom,'Mobile cards are separate stacked surfaces');
+      else assert(Math.abs(layout.cards[0].rect.top-layout.cards[1].rect.top)<1,'Desktop cards share one row');
+      await page.evaluate(()=>scrollTo(0,document.querySelector('.sf-agency-widget--bento').offsetTop));
+      await page.mouse.move(width/2,height/2);
+      await page.mouse.wheel(0,120);
+      await page.waitForFunction(()=>Math.abs(scrollY-document.querySelector('.sf-agency-widget--info').offsetTop)<=2);
+      await page.screenshot({path:path.join(root,'qa','agency-technology-'+width+'.png')});
+      await page.close();
+    }
+    console.log('Technology portfolio: full hero, dark cards, responsive CTAs and no skipped stage passed.');
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
     await page.goto(base+'?page=home&dock=0');
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollSnapType),'none',

@@ -19,5 +19,12 @@ function codela_sf_section_content( array $data, string $type, bool $first_secti
         if ( $body ) { $body = '<div class="sf-content-cards">' . $body . '</div>'; }
     }
     if ( ! $body ) { return ''; }
-    return '<section class="sf-section sf-section--' . esc_attr( $type ) . ' sf-content--' . esc_attr( $data['variant'] ) . '">' . codela_sf_section_heading( $data ) . $body . '</section>';
+    $agency = 'info' === $type && function_exists( 'get_queried_object' )
+        && function_exists( 'codela_sf_agency_exclusive_page' )
+        && get_queried_object() instanceof WP_Post
+        && codela_sf_agency_exclusive_page( get_queried_object() );
+    $content = codela_sf_section_heading( $data ) . $body;
+    if ( $agency ) { $content = '<div class="sf-section-inner">' . $content . '</div>'; }
+    $section = '<section class="sf-section sf-section--' . esc_attr( $type ) . ' sf-content--' . esc_attr( $data['variant'] ) . '">' . $content . '</section>';
+    return $agency ? '<div class="sf-agency-widget sf-agency-widget--info">' . $section . '</div>' : $section;
 }

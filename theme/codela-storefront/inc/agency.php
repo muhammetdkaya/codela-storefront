@@ -191,7 +191,9 @@ function codela_sf_agency_submitted_source( string $type ): array {
     return $url ? [ 'url' => $url, 'component' => $component ] : [];
 }
 
-/** A mixed editor page must retain its own shell, native blocks and normal scrolling. */
+/** Informational cards may accompany Agency sections without changing their shell.
+ * Native blocks and commerce sections still make this a mixed editor page.
+ */
 function codela_sf_agency_exclusive_page( $post ): bool {
     if ( ! $post || ! function_exists( 'codela_sections_page_content' ) || ! function_exists( 'parse_blocks' ) ) { return true; }
     $seen = false;
@@ -203,6 +205,8 @@ function codela_sf_agency_exclusive_page( $post ): bool {
         foreach ( $root['innerBlocks'] as $child ) {
             $data = $child['attrs']['data'] ?? [];
             if ( false === ( $data['enabled'] ?? true ) ) { continue; }
+            // Info alone never opts a page into Agency; an Agency section must be seen.
+            if ( 'codela/section-info' === ( $child['blockName'] ?? '' ) ) { continue; }
             if ( ! str_starts_with( (string) ( $child['blockName'] ?? '' ), 'codela/section-agency-' ) ) { return false; }
             $seen = true;
         }

@@ -1,3 +1,9 @@
+## 4 Aralık 2026 — Anasayfa teknoloji kartları / düzen regresyonu
+
+- Son eklenen `info` bölümü, ajans anasayfasını `sf-agency-mixed` yaparak tam ekran hero, başlık payları ve aşamalı kaydırmayı kapatıyordu. Bilgi kartları artık yalnız geçerli ajans bileşenlerinden oluşan sayfaya eşlik edebilir; tek başına bilgi kartları, ürünler ve native bloklarla karma sayfalar ajans kabuğunu sahiplenmez.
+- Mevcut Info renderer, bu bağlamda mevcut Bento yüzeyini ve ortak Button bileşenini kullanır. İki teknoloji kartı masaüstünde yan yana, mobilde ayrı koyu kartlar olarak görünür; bölüm hizmetlerle süreç arasında kaydırma sırasına dahildir. Yeni modül, CSS dosyası, içerik göçü veya sürüm artışı yoktur.
+- Yerel PHP/WASM bölüm ve sınıflandırma testleri geçti. Mobil/masaüstü geometri ve bölüm atlamama regresyonu mevcut tarayıcı testine eklendi; yerel Chromium binary eksik olduğundan gerçek tarayıcı kontrolü CI'de doğrulanacak. Canlı yayın henüz yapılmadı.
+
 ## Son doğrulanmış devam noktası — 28 Kasım 2026 / Storefront 0.1.459 → 0.1.460
 
 **Biten:** Codela → Tema → Genel ekranında yalnız codela.dev ajans yöneticisine görünen geçici blog aktarma alanı. Tek tık, sırayla 10 özgün Türkçe yazıyı taslak olarak oluşturur; kategori, özet, Codela SEO başlığı/açıklaması, odak kelime ve ayrı WebP kapakları ekler. Her kapak gerçek Ortam kaydı, alt metin ve WordPress alt boyutlarıyla yazıya bağlanır. Tamamlanınca buton sonraki sayfa yüklemelerinde kaybolur; aynı ekranda taslakları inceleme bağlantısı kalır. İçerik yayımlanmaz. Eklenti sürümü değişmedi.

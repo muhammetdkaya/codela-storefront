@@ -1355,7 +1355,8 @@ body:not(.sf-agency-mixed):has(.sf-shell.has-mobile-dock) .sf-agency-hero{paddin
   grid-template-rows:minmax(242px,1.42fr) minmax(168px,1.08fr) minmax(104px,.66fr);
   min-height:570px
 }
-.sf-agency-widget--bento .cdl-bento__card{
+.sf-agency-widget--bento .cdl-bento__card,
+.sf-agency-widget--info .sf-content-card{
   position:relative;overflow:hidden;min-width:0;min-height:0;
   border:1px solid rgba(255,255,255,.09);
   border-radius:28px;isolation:isolate;
@@ -2237,7 +2238,7 @@ body:not(.sf-agency-mixed):not(.home):has(.sf-shell) .codela-page-layout > :is(
     scroll-snap-type:y proximity;
   }
   body.home:not(.sf-agency-mixed) .codela-page-layout > :is(
-    .sf-agency-widget--studio,.sf-agency-widget--bento,.sf-agency-widget--process
+    .sf-agency-widget--studio,.sf-agency-widget--bento,.sf-agency-widget--info,.sf-agency-widget--process
   ){scroll-snap-align:start;scroll-snap-stop:normal}
 }
 @media(prefers-reduced-motion:reduce){
@@ -2991,6 +2992,42 @@ body:not(.sf-agency-mixed).home:has(.sf-shell) .sf-agency-widget--process .sf-ag
 .cdl-quote__form button{justify-self:start;cursor:pointer}
 .cdl-quote :focus-visible{outline:2px solid #d3a480;outline-offset:3px}
 
+
+/* The existing Info renderer inherits the Agency composition only when all
+   active sections belong to that composition. Card paint is shared with Bento. */
+.sf-agency-widget--info{
+  --sf-ui-ink:#f5f3f7;--sf-muted:#b0acb8;
+  width:100%;max-width:none!important;margin:0!important;
+}
+.sf-agency-widget--info .sf-section--info{
+  box-sizing:border-box;width:100%;max-width:none;margin:0;
+  min-height:var(--sf-agency-screen-block,100svh);
+  display:grid;align-items:center;
+  padding:var(--sf-agency-home-top,var(--sf-agency-stage-top,94px)) var(--sf-agency-inner-gutter,clamp(18px,4vw,64px)) var(--sf-agency-stage-bottom,30px);
+  background:#09090c;color:var(--sf-ui-ink);
+}
+.sf-agency-widget--info .sf-section-inner{width:min(100%,clamp(920px,74vw,1360px));min-width:0;margin-inline:auto}
+.sf-agency-widget--info .sf-section-inner>h2{
+  max-width:22ch;font-size:clamp(30px,4vw,56px);font-weight:500;
+  line-height:1.08;letter-spacing:-.045em;margin:0 0 18px;text-wrap:balance;
+}
+.sf-agency-widget--info .sf-section-description{font-size:16px;max-width:64ch;margin-bottom:clamp(24px,4svh,40px)}
+.sf-agency-widget--info .sf-content-cards{gap:clamp(14px,2vw,24px)}
+.sf-agency-widget--info .sf-content-card{padding:clamp(22px,3vw,36px)}
+.sf-agency-widget--info .sf-content-copy{display:flex;flex-direction:column;align-items:flex-start;height:100%;min-width:0}
+.sf-agency-widget--info .sf-content-copy h3{font-size:clamp(22px,2.4vw,32px);margin:0 0 12px;letter-spacing:-.035em}
+.sf-agency-widget--info .sf-content-copy p{font-size:16px;line-height:1.6;margin-bottom:24px}
+.sf-agency-widget--info .sf-content-copy>.sf-ui-button{
+  margin-top:auto;max-width:100%;white-space:normal;
+  --sf-ui-button-height:44px;--sf-ui-button-font-size:14px;
+  --sf-ui-button-padding-x:18px;--sf-ui-button-padding-y:10px;
+  --sf-ui-control-radius:var(--sf-ui-pill);
+}
+@media(max-width:700px){
+  .sf-agency-widget--info .sf-section--info{padding-inline:var(--sf-agency-inner-gutter,18px)}
+  .sf-agency-widget--info .sf-section-description{font-size:15px;line-height:1.6}
+  .sf-agency-widget--info .sf-content-copy p{font-size:15px;margin-bottom:20px}
+}
 
 /* Embedded widgets remain dark components, not a global page theme. */
 body.sf-agency-mixed .sf-agency-widget{
