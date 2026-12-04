@@ -6,7 +6,7 @@ class WP_Post { public function __construct( public int $ID, public string $post
 function add_filter( ...$args ) {}
 function codela_sections_validate_root( $root ) { return true; }
 function is_wp_error( $value ) { return false; }
-function is_front_page() { return false; }
+function is_front_page() { return $GLOBALS['is_home_technology'] ?? false; }
 function is_singular( $type ) { return 'page' === $type; }
 function get_queried_object_id() { return 42; }
 function get_queried_object() { return $GLOBALS['info_page'] ?? new WP_Post( 42, 'native-text' ); }
@@ -27,6 +27,7 @@ if ( [ 'layout' => true, 'gallery' => true, 'products' => true, 'managed' => tru
 echo "Queried autosave drives section capabilities and preview assets.\n";
 
 
+function __( $v, $domain = '' ) { return $v; }
 function esc_html( $v ) { return htmlspecialchars( (string) $v, ENT_QUOTES ); }
 function esc_attr( $v ) { return esc_html( $v ); }
 function esc_url( $v ) { return esc_attr( $v ); }
@@ -65,7 +66,10 @@ $cases = [
 foreach ( $cases as $i => [ $blocks, $exclusive ] ) {
     $GLOBALS['info_page'] = new WP_Post( 42, json_encode( $blocks ) );
     if ( codela_sf_agency_exclusive_page( get_queried_object() ) !== $exclusive ) { throw new RuntimeException( 'Agency shell ownership changed in case ' . $i ); }
+    $GLOBALS['is_home_technology'] = 0 === $i || $i > 1;
     $rendered = codela_sf_section_content( $info, 'info' );
+    if ( str_contains( $rendered, 'sf-agency-widget--technology' ) !== ( 0 === $i ) ) { throw new RuntimeException( 'Technology variant escaped home scope' ); }
+    if ( 0 === $i && ( 2 !== substr_count( $rendered, 'class="cdl-tech__art"' ) || 2 !== substr_count( $rendered, '<a ' ) || ! str_contains( $rendered, 'Daha fazlasını yapmak için.' ) || ! str_contains( $rendered, '/hakkimizda/' ) ) ) { throw new RuntimeException( 'Approved technology design or links missing' ); }
     if ( str_contains( $rendered, 'sf-agency-widget--info' ) !== $exclusive ) { throw new RuntimeException( 'Info presentation differs from its page shell in case ' . $i ); }
     if ( 0 === $i ) { $agency_info_html = $rendered; }
 }
