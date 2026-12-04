@@ -7,7 +7,7 @@
   const root=document.querySelector('.sf-content .codela-page-layout');
   if(!root)return;
   const stages=Array.from(root.children).filter(el=>
-    el.matches('.sf-agency-widget--studio,.sf-agency-widget--bento,.sf-agency-widget--process'));
+    el.matches('.sf-agency-widget--studio,.sf-agency-widget--bento,.sf-agency-widget--info,.sf-agency-widget--process'));
   if(stages.length<2)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const ignore='input,select,textarea,[contenteditable="true"],[role="dialog"]';
