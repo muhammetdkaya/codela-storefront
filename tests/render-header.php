@@ -76,11 +76,8 @@ function codela_workspace_links($context='site') {
 }
 require __DIR__.'/../theme/codela-storefront/inc/render.php';
 $header = codela_sf_header();
-if ( getenv('FIXTURE_EXPERIENCE') === 'agency' ) {
-    $expected_workspace = getenv('FIXTURE_LOGGED_IN') === '1' && getenv('FIXTURE_BRAIN_ADMIN') === '1';
-    if ( str_contains($header, 'class="sf-workspace-link"') !== $expected_workspace ) {
-        throw new RuntimeException('Workspace shortcut must reflect the shared authorization result');
-    }
+if ( str_contains($header, 'class="sf-workspace-link"') ) {
+    throw new RuntimeException('Brain belongs to the existing account settings, not the public menu');
 }
 if ( getenv('FIXTURE_CUSTOM_LOGO') === '1' && getenv('FIXTURE_EXPERIENCE') !== 'agency' && is_front_page() && !is_product() && !is_checkout() ) {
     if ( !str_contains($header, 'class="custom-logo"') || str_contains($header, 'class="sf-agency-header-wordmark"') ) {

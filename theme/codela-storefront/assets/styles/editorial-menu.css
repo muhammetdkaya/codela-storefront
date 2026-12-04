@@ -13,17 +13,17 @@
   --sf-ui-surface-muted:#201f26;
   --sf-muted:#b8b2aa;
   --sf-ed-accent:#d3a480;
-  --cdl-agency-glass-back:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
-  --cdl-agency-glass-body:rgba(24,24,29,.64);
-  --cdl-agency-glass-rim:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));
+  --cdl-agency-glass-back:var(--cdl-agency-menu-back,linear-gradient(180deg,rgba(255,255,255,.02),transparent));
+  --cdl-agency-glass-body:var(--cdl-agency-menu-body,rgba(24,24,29,.64));
+  --cdl-agency-glass-rim:var(--cdl-agency-menu-rim,linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)));
   --cdl-agency-glass-main:linear-gradient(180deg,rgba(255,255,255,.015),transparent);
   --cdl-agency-glass-body-main:rgba(28,28,33,.72);
   --cdl-agency-glass-rim-main:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09));
-  --cdl-agency-glass-filter:blur(20px) saturate(115%);
+  --cdl-agency-glass-filter:var(--cdl-agency-menu-filter,blur(20px) saturate(115%));
   background:
-    radial-gradient(ellipse 56% 42% at 78% 8%,rgba(211,164,128,.17),transparent 68%),
+    var(--cdl-agency-menu-canvas,radial-gradient(ellipse 56% 42% at 78% 8%,rgba(211,164,128,.17),transparent 68%),
     radial-gradient(ellipse 48% 38% at 12% 5%,rgba(183,125,70,.075),transparent 64%),
-    #06060a!important;
+    #06060a)!important;
   color:#f8f7fa!important;
   color-scheme:dark;
   isolation:isolate;

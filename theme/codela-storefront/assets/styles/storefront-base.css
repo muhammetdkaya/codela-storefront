@@ -1682,10 +1682,6 @@ body.admin-bar{--sf-header-offset:32px}
   left:7px;width:14px;transform:translateY(4px);
 }
 
-/* Workspace shortcut is outside the public site menu tree. */
-.sf-shell.has-agency-profile #sf-menu .sf-workspace-link {display:inline-flex;align-items:center;gap:10px;color:var(--cdl-agency-accent,#d6a676);font-weight:600;text-decoration:none}
-.sf-workspace-link .sf-icon{width:18px;height:18px}
-
 /* Source: styles/components.css */
 /* Native Woo Button adapters apply only to theme content, including account=theme. */
 /* Woo guest submit controls consume this same Button primitive without template overrides.
