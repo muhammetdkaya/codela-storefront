@@ -2,9 +2,11 @@
 /** Content sections reuse the shared attachment, heading and Button contracts. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 function codela_sf_section_content( array $data, string $type, bool $first_section = false ): string {
-    if ( 'info' === $type && function_exists( 'is_front_page' ) && is_front_page()
-        && function_exists( 'get_queried_object' ) && function_exists( 'codela_sf_agency_exclusive_page' )
-        && get_queried_object() instanceof WP_Post && codela_sf_agency_exclusive_page( get_queried_object() ) ) {
+    $agency = 'info' === $type && function_exists( 'get_queried_object' )
+        && function_exists( 'codela_sf_agency_exclusive_page' )
+        && get_queried_object() instanceof WP_Post
+        && codela_sf_agency_exclusive_page( get_queried_object() );
+    if ( $agency ) {
         $technology = codela_sf_agency_technology( $data );
         if ( '' !== $technology ) { return $technology; }
     }
@@ -25,17 +27,13 @@ function codela_sf_section_content( array $data, string $type, bool $first_secti
         if ( $body ) { $body = '<div class="sf-content-cards">' . $body . '</div>'; }
     }
     if ( ! $body ) { return ''; }
-    $agency = 'info' === $type && function_exists( 'get_queried_object' )
-        && function_exists( 'codela_sf_agency_exclusive_page' )
-        && get_queried_object() instanceof WP_Post
-        && codela_sf_agency_exclusive_page( get_queried_object() );
     $content = codela_sf_section_heading( $data ) . $body;
     if ( $agency ) { $content = '<div class="sf-section-inner">' . $content . '</div>'; }
     $section = '<section class="sf-section sf-section--' . esc_attr( $type ) . ' sf-content--' . esc_attr( $data['variant'] ) . '">' . $content . '</section>';
     return $agency ? '<div class="sf-agency-widget sf-agency-widget--info">' . $section . '</div>' : $section;
 }
 
-/** The approved home-only product vitrine; other editor-owned info sections keep their renderer. */
+/** Shared product vitrine for Agency pages; unrelated editor-owned info sections keep their renderer. */
 function codela_sf_agency_technology( array $data ): string {
     $items = array_values( array_filter( $data['items'], static fn( $item ) => ! empty( $item['enabled'] ) && ( ! empty( $item['title'] ) || ! empty( $item['body'] ) ) ) );
     $names = [ 'Codela Commerce Toolkit' => 'toolkit', 'Codela Storefront' => 'storefront' ];
@@ -61,8 +59,16 @@ function codela_sf_agency_technology( array $data ): string {
         $copy = $item['body'] ?? '';
         if ( 'WooCommerce mağazaları için ödeme, kargo ve müşteri deneyimi araçları.' === $copy ) { $copy = __( 'Ödeme, kargo ve müşteri deneyimi araçları.', 'codela-storefront' ); }
         if ( 'Mobil öncelikli web ve e-ticaret deneyimleri için geliştirdiğimiz WordPress teması.' === $copy ) { $copy = __( 'Mobil öncelikli web ve e-ticaret deneyimi.', 'codela-storefront' ); }
+        // Storefront has no dedicated product page. Never render the old
+        // portfolio navigation as a product CTA; keep an explicitly configured
+        // future product destination possible without rewriting stored content.
+        $button_label = $item['button_label'] ?? '';
         $url = esc_url( $item['button_url'] ?? '' );
-        $link = $url && ! empty( $item['button_label'] );
+        $legacy_label = in_array( $button_label, [ 'Teknolojilerimizi keşfet', 'Kaynak kodu incele' ], true );
+        $path = trim( (string) parse_url( html_entity_decode( $url, ENT_QUOTES ), PHP_URL_PATH ), '/' );
+        $legacy_url = 'hakkimizda' === basename( $path )
+            || 'https://github.com/muhammetdkaya/codela-storefront' === rtrim( $url, '/' );
+        $link = $url && $button_label && ( $toolkit || ( ! $legacy_label && ! $legacy_url ) );
         $html .= '<article class="sf-content-card cdl-tech__card">';
         $html .= $link ? '<a class="cdl-tech__tile" href="' . $url . '" aria-label="' . esc_attr( $item['title'] . ' — ' . $item['button_label'] ) . '">' : '<div class="cdl-tech__tile">';
         $html .= '<p class="cdl-tech__kind">' . esc_html( $label ) . '</p>' . codela_sf_agency_technology_art( $toolkit );

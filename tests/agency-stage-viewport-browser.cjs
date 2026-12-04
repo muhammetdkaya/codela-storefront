@@ -163,6 +163,7 @@ const rect=e=>{
       assert.equal(layout.background,'rgb(9, 9, 12)','Info shares the dark page background');
       assert.equal(layout.cards.length,2,'Two editor-owned technology cards');
       assert(layout.cards.every(c=>c.background.includes('gradient')),'Cards share the existing Bento material');
+      assert.equal(layout.buttons.length,1,'Only the published plugin has a product CTA');
       assert(layout.buttons.every(b=>b.height>=44&&b.left>=18&&b.right<=width-17),'Visible CTAs stay inside the mobile gutters');
       assert(layout.overflow<=1,'Technology cards do not introduce horizontal overflow');
       if(width<=700)assert(layout.cards[1].rect.top>layout.cards[0].rect.bottom,'Mobile cards are separate stacked surfaces');
