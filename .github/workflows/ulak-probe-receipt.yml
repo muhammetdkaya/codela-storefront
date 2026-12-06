@@ -1,0 +1,39 @@
+name: Ulak isolated QA receipt receiver
+on:
+  workflow_call:
+    inputs:
+      snapshot:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      SNAPSHOT: ${{ inputs.snapshot }}
+      ACTOR_ID: ${{ github.actor_id }}
+    steps:
+      - name: Check the revision of the read-only fixture
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.snapshot }}
+          persist-credentials: false
+      - name: Confirm trigger identity and exact checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/ci/dot-qa-trigger-probe ]]
+          [[ "$GITHUB_EVENT_NAME" == push ]]
+          [[ "$ACTOR_ID" == 58561893 ]]
+          [[ "$SNAPSHOT" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT"
+  receipt:
+    name: QA verified ${{ inputs.snapshot }}
+    needs: inspect
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo Isolated QA receipt only - no publication
