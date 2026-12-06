@@ -1,0 +1,12 @@
+name: Ulak isolated QA receipt caller
+on:
+  push:
+    branches: [ci/dot-qa-trigger-probe]
+    paths: ['.github/workflows/ulak-probe-caller.yml']
+permissions:
+  contents: read
+jobs:
+  receipt:
+    uses: muhammetdkaya/codela-storefront/.github/workflows/ulak-probe-receipt.yml@847d6b7f9e4f5ec117a164a13d95d3d522644530
+    with:
+      snapshot: '65efa477106f9808d9f3ac03c08ed7037467a7a9'
