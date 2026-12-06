@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths: ['tools/performance-budget.cjs', 'tools/performance-budget-test.cjs', 'tools/performance-audit.cjs', '.github/workflows/performance-budget-check.yml']
+  workflow_call:
 permissions:
   contents: read
 jobs:

@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Count actual successful deployments and check idle window
         id: status
         env:
@@ -36,3 +37,35 @@ jobs:
     uses: ./.github/workflows/deploy.yml
     with:
       full_qa_only: true
+  auth_smart_check:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/auth-smart-check.yml
+  product_flow:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/product-flow.yml
+  cart_page:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/cart-page.yml
+  quick_login:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/quick-login.yml
+  agency_qa:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/agency-qa.yml
+  showcase_viewport:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/showcase-viewport.yml
+  starter_media_qa:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/starter-media-qa.yml
+  performance_budget_check:
+    if: needs.ledger.outputs.run_qa == 'true'
+    needs: ledger
+    uses: ./.github/workflows/performance-budget-check.yml
