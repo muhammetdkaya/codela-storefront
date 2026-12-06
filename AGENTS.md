@@ -1,3 +1,7 @@
+## 6 Aralık 2026 — Ertelenmiş toplu QA
+
+Yeni yayın kuralı: [docs/deferred-qa-policy.md](docs/deferred-qa-policy.md). Saf CSS canlı yayınları için test beklenmez; PHP/JS/güvenlik ve altyapı testleri korunur. Dot yalnız bakım ve hata takibini yapar.
+
 ## Son doğrulanmış devam noktası — 28 Kasım 2026 / Storefront 0.1.459 → 0.1.460
 
 **Biten:** Codela → Tema → Genel ekranında yalnız codela.dev ajans yöneticisine görünen geçici blog aktarma alanı. Tek tık, sırayla 10 özgün Türkçe yazıyı taslak olarak oluşturur; kategori, özet, Codela SEO başlığı/açıklaması, odak kelime ve ayrı WebP kapakları ekler. Her kapak gerçek Ortam kaydı, alt metin ve WordPress alt boyutlarıyla yazıya bağlanır. Tamamlanınca buton sonraki sayfa yüklemelerinde kaybolur; aynı ekranda taslakları inceleme bağlantısı kalır. İçerik yayımlanmaz. Eklenti sürümü değişmedi.
