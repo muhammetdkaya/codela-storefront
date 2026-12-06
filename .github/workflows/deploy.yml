@@ -19,6 +19,9 @@ on:
     paths: ['theme/**', 'scripts/**', 'tests/**', '.github/workflows/deploy.yml']
   workflow_call:
     inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
       full_qa_only:
         type: boolean
         default: false
@@ -41,6 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.qa_snapshot_sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Verify authorized dispatch source
@@ -338,7 +342,7 @@ jobs:
           retention-days: 14
   deploy:
     # [github-only] release merge must never deploy FTP; other pushes and manual deploys stay unchanged.
-    if: github.event_name != 'pull_request' && inputs.full_qa_only != true && !contains(github.event.head_commit.message, '[github-only]')
+    if: github.event_name != 'pull_request' && inputs.full_qa_only != true && inputs.qa_snapshot_sha == '' && !contains(github.event.head_commit.message, '[github-only]')
     needs: validate
     runs-on: ubuntu-24.04
     timeout-minutes: 30

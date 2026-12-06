@@ -18,6 +18,10 @@ on:
       - '.github/workflows/starter-media-qa.yml'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -25,4 +29,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - run: python3 tests/starter-media.py

@@ -21,6 +21,10 @@ on:
       - 'tests/account-smart-browser.cjs'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -29,6 +33,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - name: Verify PHP and browser script syntax
         run: |
           php -l theme/codela-storefront/inc/account.php

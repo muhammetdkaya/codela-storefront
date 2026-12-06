@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths: ['tools/performance-budget.cjs', 'tools/performance-budget-test.cjs', 'tools/performance-audit.cjs', '.github/workflows/performance-budget-check.yml']
   workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -13,6 +17,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - run: node --check tools/performance-audit.cjs
       - run: node --check tools/performance-budget.cjs
       - run: node tools/performance-budget-test.cjs

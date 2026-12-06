@@ -26,6 +26,10 @@ on:
       - '.github/workflows/quick-login.yml'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -34,6 +38,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - name: PHP syntax and native WordPress security contracts
         run: |
           php -l theme/codela-storefront/inc/quick-login.php
@@ -61,6 +67,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - name: Install browser engines
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1

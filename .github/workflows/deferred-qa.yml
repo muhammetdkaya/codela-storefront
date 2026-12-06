@@ -8,6 +8,11 @@ on:
         description: Run an audit when idle even below threshold
         type: boolean
         default: false
+  workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        required: true
 permissions:
   contents: read
   actions: read
@@ -20,16 +25,40 @@ jobs:
     timeout-minutes: 5
     outputs:
       run_qa: ${{ steps.status.outputs.run_qa }}
+      snapshot: ${{ steps.snapshot.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.qa_snapshot_sha }}
           persist-credentials: false
           fetch-depth: 0
+      - name: Verify exact audit source
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_SHA: ${{ inputs.qa_snapshot_sha }}
+          SENDER_ID: ${{ github.actor_id }}
+        shell: bash
+        run: |
+          snapshot=$(git rev-parse HEAD)
+          if [ "$GITHUB_REF" = refs/heads/ci/dot-deferred-qa ]; then
+            test "$GITHUB_EVENT_NAME" = push
+            test "$SENDER_ID" = 58561893
+            [[ "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$snapshot" = "$REQUESTED_SHA"
+            test "$snapshot" = "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
+          else
+            test -z "$REQUESTED_SHA"
+            test "$GITHUB_REF" = refs/heads/main
+            test "$snapshot" = "$GITHUB_SHA"
+          fi
+          echo "sha=$snapshot" >> "$GITHUB_OUTPUT"
       - name: Count actual successful deployments and check idle window
         id: status
         env:
           GH_TOKEN: ${{ github.token }}
           FORCE_QA: ${{ inputs.force }}
+          QA_SOURCE_SHA: ${{ steps.snapshot.outputs.sha }}
         run: python3 scripts/deferred-qa.py status
   audit:
     if: needs.ledger.outputs.run_qa == 'true'
@@ -37,35 +66,65 @@ jobs:
     uses: ./.github/workflows/deploy.yml
     with:
       full_qa_only: true
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   auth_smart_check:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/auth-smart-check.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   product_flow:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/product-flow.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   cart_page:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/cart-page.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   quick_login:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/quick-login.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   agency_qa:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/agency-qa.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   showcase_viewport:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/showcase-viewport.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   starter_media_qa:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/starter-media-qa.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
   performance_budget_check:
     if: needs.ledger.outputs.run_qa == 'true'
     needs: ledger
     uses: ./.github/workflows/performance-budget-check.yml
+    with:
+      qa_snapshot_sha: ${{ needs.ledger.outputs.snapshot }}
+  verified:
+    name: QA verified ${{ needs.ledger.outputs.snapshot }}
+    needs: [ledger, audit, auth_smart_check, product_flow, cart_page, quick_login, agency_qa, showcase_viewport, starter_media_qa, performance_budget_check]
+    if: ${{ !cancelled() && needs.ledger.outputs.run_qa == 'true' }}
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      NEEDS_RESULTS: ${{ toJSON(needs) }}
+    steps:
+      - name: Require every scheduled audit job to pass
+        run: |
+          jq -e 'all(.[]; .result == "success")' <<< "$NEEDS_RESULTS"
