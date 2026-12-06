@@ -54,15 +54,19 @@ await page.waitForTimeout(100);
 assert.equal(await page.evaluate(()=>window.scrollY),0,'Separated small wheel gestures do not aggregate');
 await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  await page.waitForTimeout(300);
- await page.evaluate(()=>{
-   const fire=(type,y)=>{const e=new Event(type,{bubbles:true,cancelable:true});Object.defineProperty(e,'touches',{value:[{clientX:100,clientY:y}]});document.body.dispatchEvent(e)};
-   fire('touchstart',500);fire('touchmove',455);
+ const touchResult=await page.evaluate(()=>{
+   const fire=(type,y)=>{const e=new Event(type,{bubbles:true,cancelable:true});Object.defineProperty(e,'touches',{value:[{clientX:100,clientY:y}]});return document.body.dispatchEvent(e)};
+   const before=window.__stageCalls.length;
+   const allowed=[fire('touchstart',500),fire('touchmove',455),fire('touchmove',100),fire('touchend',100)];
+   return {allowed,before,after:window.__stageCalls.length};
  });
- await page.waitForFunction(()=>Math.abs(window.scrollY-700)<=2,{},{timeout:1800});
- assert.equal(await page.evaluate(()=>window.__stageCalls.filter(x=>x.behavior==='smooth').length),3,'Touch triggers one native smooth scroll before release');
- await page.evaluate(()=>{const e=new Event('touchmove',{bubbles:true,cancelable:true});Object.defineProperty(e,'touches',{value:[{clientX:100,clientY:100}]});document.body.dispatchEvent(e);document.body.dispatchEvent(new Event('touchend',{bubbles:true}));});
- await page.waitForTimeout(400);
- assert.equal(await page.evaluate(()=>window.scrollY),700,'One touch can move only one stage');
+ assert(touchResult.allowed.every(Boolean),'Touch input is never cancelled by the desktop wheel controller');
+ assert.equal(touchResult.before,touchResult.after,'Touch never launches a second scripted scroll');
+ const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ await mobile.goto('http://127.0.0.1:'+server.address().port+'/');
+ assert(await mobile.evaluate(()=>matchMedia('(hover: none) and (pointer: coarse)').matches),'Mobile touch fixture');
+ assert.equal(await mobile.evaluate(()=>document.documentElement.classList.contains('sf-agency-stage-nav')),false,'Mobile uses native scrolling, not the wheel controller');
+ await mobile.close();
  // Actual mouse wheel at an unchanged coordinate must work over a carousel/grid.
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  await page.waitForTimeout(300);
