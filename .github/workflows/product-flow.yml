@@ -25,6 +25,11 @@ on:
       - 'tests/gallery*.cjs'
       - 'tests/product-flow-browser.cjs'
       - '.github/workflows/product-flow.yml'
+  workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -33,6 +38,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium webkit
       - name: Native adapters and shared cart contracts

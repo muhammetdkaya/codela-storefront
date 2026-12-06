@@ -17,24 +17,36 @@ on:
         default: false
   pull_request:
     paths: ['theme/**', 'scripts/**', 'tests/**', '.github/workflows/deploy.yml']
+  workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
+      full_qa_only:
+        type: boolean
+        default: false
 permissions:
   contents: read
+  actions: read
 # PR validation never writes to FTP; only main deploys serialize with each other.
 # Keep the previous production group separate while a legacy PR run drains.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('codela-storefront-pr-{0}', github.event.pull_request.number) || 'codela-storefront-production-main' }}
+  group: ${{ inputs.full_qa_only && 'codela-theme-audit' || (github.event_name == 'pull_request' && format('codela-storefront-pr-{0}', github.event.pull_request.number) || 'codela-storefront-production-main') }}
   # Cancel superseded PR checks; never interrupt a live main-branch deployment.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   validate:
     runs-on: ubuntu-24.04
     outputs:
+      visual: ${{ steps.visual.outputs.visual }}
       quick: ${{ steps.tier.outputs.quick }}
       scope: ${{ steps.tier.outputs.scope }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          ref: ${{ inputs.qa_snapshot_sha }}
+          fetch-depth: 0
+          persist-credentials: false
       - name: Verify authorized dispatch source
         if: inputs.source_sha != ''
         env:
@@ -42,8 +54,21 @@ jobs:
         run: |
           test "$GITHUB_REF" = refs/heads/main
           test "$EXPECTED_SOURCE" = "$GITHUB_SHA"
-      - name: Validate release-chain contracts
+      - name: Identify strictly CSS-only live changes
+        id: visual
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_ONLY: ${{ inputs.full_qa_only }}
         run: |
+          if [ "$QA_ONLY" = "true" ] || [ "$GITHUB_EVENT_NAME" != "push" ] || [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "visual=false" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/deferred-qa.py visual production "$GITHUB_SHA"
+          fi
+      - name: Validate release-chain contracts
+        if: steps.visual.outputs.visual != 'true'
+        run: |
+          python3 tests/deferred-qa.py
           python3 tests/codela-release-chain.py
           python3 tests/codela-ci-feedback.py
           python3 tests/ci-playwright.py
@@ -53,6 +78,7 @@ jobs:
           php tests/media-optimization.php
           php tests/media.php
       - name: Classify safe scoped changes
+        if: steps.visual.outputs.visual != 'true'
         id: tier
         shell: bash
         env:
@@ -62,6 +88,11 @@ jobs:
           FULL_QA_ONLY: ${{ inputs.full_qa_only }}
         run: |
           # Fail closed, and emit each output exactly once.
+          if [ "$FULL_QA_ONLY" = "true" ]; then
+            echo "quick=false" >> "$GITHUB_OUTPUT"
+            echo "scope=full" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           case "$GITHUB_EVENT_NAME" in
             push) BASE_SHA="$BEFORE_SHA" ;;
             pull_request) BASE_SHA="$PR_BASE_SHA" ;;
@@ -85,14 +116,16 @@ jobs:
           fi
           python3 scripts/classify-deploy.py "$BASE_SHA" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
       - name: Verify CI classification cannot bypass critical changes
+        if: steps.visual.outputs.visual != 'true'
         run: python3 tests/ci-classify.py
       - name: Report selected validation scope
+        if: steps.visual.outputs.visual != 'true'
         run: |
           echo "Validation scope: ${{ steps.tier.outputs.scope }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Fast deployment validation: ${{ steps.tier.outputs.quick }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Full QA is available through workflow_dispatch → full_qa_only=true." >> "$GITHUB_STEP_SUMMARY"
       - name: Scoped presentation / Agency validation (no browser download)
-        if: steps.tier.outputs.quick == 'true'
+        if: steps.visual.outputs.visual != 'true' && steps.tier.outputs.quick == 'true'
         run: |
           # Quick does not mean unvalidated. Validate every PHP file and the
           # native security contracts before shipping a scoped change.
@@ -124,7 +157,7 @@ jobs:
           PY
           python3 tests/package.py
       - name: Validate and build theme
-        if: steps.tier.outputs.quick != 'true'
+        if: steps.visual.outputs.visual != 'true' && steps.tier.outputs.quick != 'true'
         run: |
           find theme -name '*.php' -type f -print0 | xargs -0 -n1 php -l
           node --input-type=module --check < theme/codela-storefront/assets/storefront.js
@@ -195,19 +228,19 @@ jobs:
           python3 tests/package.py
           python3 scripts/build-package.py
       - name: Cache Playwright engines for cross-browser smoke
-        if: steps.tier.outputs.quick != 'true'
+        if: steps.visual.outputs.visual != 'true' && steps.tier.outputs.quick != 'true'
         id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: codela-webkit-chromium-${{ runner.os }}-playwright-1.62.1
       - name: Prepare pinned Chromium and WebKit
-        if: steps.tier.outputs.quick != 'true'
+        if: steps.visual.outputs.visual != 'true' && steps.tier.outputs.quick != 'true'
         run: |
           npm ci --ignore-scripts
           python3 scripts/ci-playwright.py chromium webkit
       - name: Core browser smoke (native Menu, Agency, Account, Checkout)
-        if: steps.tier.outputs.quick != 'true'
+        if: steps.visual.outputs.visual != 'true' && steps.tier.outputs.quick != 'true'
         run: |
           node tests/native-shell.cjs
           node tests/menu-dismiss-browser.cjs
@@ -237,7 +270,7 @@ jobs:
           node tests/agency-project-browser.cjs
           node tests/agency-navigation-profile-browser.cjs
       - name: Complete browser QA (manual only; never deploy)
-        if: inputs.full_qa_only == true
+        if: steps.visual.outputs.visual != 'true' && inputs.full_qa_only == true
         run: |
           # Exhaustive visual/product/gallery suites can be run on demand;
           # normal FTP release no longer waits for every unrelated page.
@@ -293,7 +326,7 @@ jobs:
           TEST_WEBKIT=1 node tests/account-dashboard-browser.cjs
           node tests/ui-kit-preview.cjs
       - uses: actions/upload-artifact@v4
-        if: always() && steps.tier.outputs.quick != 'true'
+        if: steps.visual.outputs.visual != 'true' && always() && steps.tier.outputs.quick != 'true'
         with:
           name: codela-storefront-ui-reference
           path: |
@@ -302,14 +335,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: steps.tier.outputs.quick != 'true'
+        if: steps.visual.outputs.visual != 'true' && steps.tier.outputs.quick != 'true'
         with:
           name: codela-storefront-package
           path: dist/
           retention-days: 14
   deploy:
     # [github-only] release merge must never deploy FTP; other pushes and manual deploys stay unchanged.
-    if: github.event_name != 'pull_request' && inputs.full_qa_only != true && !contains(github.event.head_commit.message, '[github-only]')
+    if: github.event_name != 'pull_request' && inputs.full_qa_only != true && inputs.qa_snapshot_sha == '' && !contains(github.event.head_commit.message, '[github-only]')
     needs: validate
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -346,7 +379,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: python3 scripts/deploy.py
       - name: Verify live agency pages (no writes)
-        if: steps.head.outputs.current == 'true'
+        if: steps.head.outputs.current == 'true' && needs.validate.outputs.visual != 'true'
         run: python3 scripts/check-agency-live.py
       - uses: actions/upload-artifact@v4
         if: always()

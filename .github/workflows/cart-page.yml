@@ -31,6 +31,11 @@ on:
       - '.github/workflows/cart-page.yml'
   workflow_dispatch:
 
+  workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
 
@@ -40,6 +45,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

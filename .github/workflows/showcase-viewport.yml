@@ -21,6 +21,11 @@ on:
       - 'tests/sections-preview.php'
       - '.github/workflows/showcase-viewport.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      qa_snapshot_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -36,6 +41,8 @@ jobs:
         browser: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.qa_snapshot_sha }}
       - name: Validate source and package without publication
         run: |
           find theme -name '*.php' -type f -print0 | xargs -0 -n1 php -l
