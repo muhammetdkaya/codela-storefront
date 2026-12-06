@@ -2395,12 +2395,12 @@ body:not(.sf-agency-mixed):not(.home):has(.sf-shell) .codela-page-layout > :is(
   width:100%;
   margin:0;
 }
-/* Mobile process fills the current visible viewport, including Safari toolbar
-   changes. Text keeps its intrinsic height; only the artwork absorbs free space.
+/* Mobile process uses the stable small viewport while Safari toolbars move.
+   Text keeps its intrinsic height; only the artwork absorbs free space.
    Minimum artwork size lets long copy / enlarged text grow the document safely. */
 @media(max-width:739px){
   .sf-agency-widget--process .sf-agency-process{
-    --sf-process-height:100dvh;
+    --sf-process-height:100svh;
     /* Match the Services heading baseline; the hero keeps its own rhythm. */
     --sf-process-top:var(--sf-agency-stage-top,clamp(82px,10svh,112px));
     --sf-process-bottom:calc(20px + var(--sf-agency-dock-clearance,0px));

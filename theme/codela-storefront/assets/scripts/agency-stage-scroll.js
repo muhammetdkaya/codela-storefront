@@ -1,4 +1,5 @@
-/* Agency homepage hybrid scroll: one physical wheel/touch gesture = one stage.
+/* Agency homepage: one physical desktop wheel gesture = one stage.
+   Touch devices retain the browser's native compositor scroll and proximity snap.
    Wheel momentum belongs to its originating session until input goes quiet AND
    the navigation scroll has settled. Taller content keeps native scrolling. */
 (() => {
@@ -9,6 +10,8 @@
   const stages=Array.from(root.children).filter(el=>
     el.matches('.sf-agency-widget--studio,.sf-agency-widget--bento,.sf-agency-widget--info,.sf-agency-widget--process'));
   if(stages.length<2)return;
+  // Do not compete with the native touch compositor or dynamic Safari toolbars.
+  if(window.matchMedia('(hover: none) and (pointer: coarse)').matches)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const ignore='input,select,textarea,[contenteditable="true"],[role="dialog"]';
   const excluded=target=>target instanceof Element && !!target.closest(ignore);
@@ -30,7 +33,6 @@
   const freshWheel=(lastAt=-Infinity)=>({lastAt,used:false,delta:0,direction:0,lastMagnitude:0,lowTail:false});
   let wheel=freshWheel();
   let navigationPending=false;
-  let touch=null;
   const targetFor=direction=>{
     const index=activeIndex();
     const current=stages[index];
@@ -137,32 +139,4 @@
     wheel.used=move(direction);
     wheel.delta=0;
   },{passive:false,capture:true});
-  window.addEventListener('touchstart',event=>{
-    if(event.touches.length!==1||excluded(event.target)){touch=null;return;}
-    const p=event.touches[0];
-    touch={x:p.clientX,y:p.clientY,lastY:p.clientY,
-      horizontal:false,captured:false,used:false,blocked:navigationPending};
-  },{passive:true});
-  window.addEventListener('touchmove',event=>{
-    if(!touch||!event.cancelable||event.touches.length!==1)return;
-    const p=event.touches[0],dx=p.clientX-touch.x,dy=p.clientY-touch.y;
-    touch.lastY=p.clientY;
-    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>9)touch.horizontal=true;
-    if(touch.used){event.preventDefault();return;}
-    if(touch.horizontal||Math.abs(dy)<9)return;
-    const direction=dy<0?1:-1;
-    if(atTop()&&direction<0){event.preventDefault();return;}
-    if(touch.blocked||navigationPending||targetFor(direction)){
-      event.preventDefault();touch.captured=true;
-      if(!touch.blocked&&!navigationPending&&Math.abs(dy)>=28)touch.used=move(direction);
-    }
-  },{passive:false});
-  window.addEventListener('touchend',()=>{
-    if(!touch)return;
-    const delta=touch.y-touch.lastY;
-    if(touch.captured&&!touch.used&&!touch.blocked&&!navigationPending&&
-       Math.abs(delta)>=28)move(Math.sign(delta));
-    touch=null;
-  },{passive:true});
-  window.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
 })();
