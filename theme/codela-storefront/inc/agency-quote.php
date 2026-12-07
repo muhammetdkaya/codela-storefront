@@ -307,13 +307,25 @@ function codela_sf_quote_deliver( string $name, string $contact, string $to, str
     $project_store = '\\Codela\\ClientPortal\\store_project_quote';
     $portal_enabled = '\\Codela\\ClientPortal\\enabled';
     $store = $project && function_exists( $project_store ) ? $project_store : '\\Codela\\ClientPortal\\store_public_quote';
-    $stored = function_exists( $store ) ? $store( $name, $contact, $record_body ) : 0;
+    try {
+        $stored = function_exists( $store ) ? $store( $name, $contact, $record_body ) : 0;
+    } catch ( \Throwable $error ) {
+        // Do not claim mail-only success when the result of persistence is unknown.
+        error_log( '[Codela Agency] Request persistence failed (' . get_class( $error ) . ')' );
+        return false;
+    }
     // A signed-in portal request must have a durable customer-owned record.
     if ( $store === $project_store && function_exists( 'is_user_logged_in' ) && is_user_logged_in() && function_exists( $portal_enabled ) && $portal_enabled() && ! $stored ) { return false; }
     // The record is authoritative; do not hold a customer on admin-post while SMTP responds.
     if ( $project && $stored > 0 && is_email( $to ) && function_exists( 'wp_schedule_single_event' ) ) {
-        $queued = wp_schedule_single_event( time(), 'codela_sf_project_mail', [ $to, $subject, $body, $headers ] );
-        if ( $queued ) { return true; }
+        try {
+            $queued = wp_schedule_single_event( time(), 'codela_sf_project_mail', [ $to, $subject, $body, $headers ] );
+            if ( true === $queued ) { return true; }
+        } catch ( \Throwable $error ) {
+            // The saved request remains authoritative even if the scheduler fails.
+            error_log( '[Codela Agency] Project mail scheduling failed (' . get_class( $error ) . ')' );
+            return true;
+        }
     }
     try { $sent = is_email( $to ) && wp_mail( $to, $subject, $body, $headers ); }
     catch ( \Throwable $error ) { $sent = false; }

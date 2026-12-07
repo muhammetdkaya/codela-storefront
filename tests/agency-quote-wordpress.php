@@ -83,6 +83,31 @@ agency_real_expect( str_contains( codela_sf_quote_markup( 'web', $detail['attrs'
 agency_real_expect( ! str_contains( codela_sf_quote_markup( 'commerce', $commerce['attrs']['data'] ), 'Talebin alındı.' ), 'Other component never shows receipt' );
 $_GET['codela_quote_receipt'] = str_repeat( '0', 32 );
 agency_real_expect( ! str_contains( codela_sf_quote_markup( 'web', $detail['attrs']['data'] ), 'Talebin alındı.' ), 'Forged receipt cannot show success' );
+// Project submit exercises the actual portal store and post/redirect/get contract.
+$_GET = [];
+$_SERVER['REMOTE_ADDR'] = '192.0.2.34';
+$_POST = [
+    'agency_source_page' => (string) $mixed, 'agency_source_component' => 'project-a',
+    'agency_source_nonce' => wp_create_nonce( 'codela_sf_source_' . $mixed . '_project-a' ),
+    'agency_project_nonce' => wp_create_nonce( 'codela_sf_agency_project' ),
+    'agency_project_service' => [ 'Web Tasarım' ], 'agency_project_month' => 'flexible',
+    'agency_project_name' => 'Project acceptance', 'agency_project_contact' => 'project@example.test',
+    'agency_project_note' => 'Project test', 'agency_project_consent' => '1', 'agency_project_webpage' => '',
+    'project_quote' => [ 'web' => [ 'packages' => [ '0' ] ] ],
+];
+$project_url = '';
+// Force a scheduler exception: an already persisted project still receives a real receipt.
+$fail_schedule = static function( $pre, $event ) {
+    if ( 'codela_sf_project_mail' === $event->hook ) { throw new RuntimeException( 'Synthetic scheduling failure' ); }
+    return $pre;
+};
+add_filter( 'pre_schedule_event', $fail_schedule, 10, 2 );
+try { codela_sf_agency_project_submit(); }
+catch ( AgencyRealRedirect $e ) { $project_url = $e->getMessage(); }
+remove_filter( 'pre_schedule_event', $fail_schedule, 10 );
+agency_real_expect( str_contains( $project_url, 'codela_status=sent' ) && str_contains( $project_url, 'codela_component=project-a' ), 'Persisted project returns to source after scheduler exception' );
+parse_str( wp_parse_url( $project_url, PHP_URL_QUERY ), $_GET );
+agency_real_expect( ! empty( $_GET['codela_receipt'] ) && get_transient( 'codela_sf_project_receipt_' . $_GET['codela_receipt'] ), 'Project has authoritative receipt' );
 $_GET = $_POST = [];
 file_put_contents( '/tmp/codela-agency-real-fixture.json', wp_json_encode( [ 'mixed' => $mixed, 'only' => $only, 'disabled' => $disabled ] ) );
 echo "Real WordPress assets, arbitrary page sources, pricing and mail acceptance passed.\n";
