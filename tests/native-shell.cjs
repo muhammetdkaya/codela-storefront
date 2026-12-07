@@ -37,14 +37,18 @@ assert.match(agencyCSS,/filter:none/);
 assert.match(agencyCSS,/\.sf-agency-widget--services \.sf-agency-glass-info/);
 
 // Agency pages share an actual document canvas; the viewport contract follows
-// the native header/dock mode and never forces scroll snapping.
+// the native header/dock mode and scopes native snap to the touch homepage.
 assert.match(agencyCSS,/html:has\(body:not\(\.sf-agency-mixed\) \.sf-content :is\(/,'Agency canvas colors html overscroll');
 assert.match(agencyCSS,/body:not\(\.sf-agency-mixed\):has\(\.sf-content :is\(/,'Agency canvas is conditional on real widgets');
 assert.match(agencyCSS,/--sf-agency-screen-block:calc\(100dvh/,'Stages use the dynamic usable screen');
 assert.match(agencyCSS,/\.sf-shell\.has-mobile-dock/,'Only enabled dock reserves bottom clearance');
 assert.match(agencyCSS,/body:not\(\.sf-agency-mixed\):has\(\.sf-content :is\([\s\S]*?\)\)\{padding-bottom:0!important\}/,'No generic dock body-strip on Agency');
 assert.match(agencyCSS,/@media\(max-width:739px\) and \(max-height:700px\)/,'Short phones can scroll tall Studio content');
-assert.doesNotMatch(agencyCSS,/scroll-snap-type:\s*y\s+mandatory/,'Agency never traps vertical page scroll');
+// Mandatory snap is permitted only for the owner-approved, native touch homepage.
+const touchSnap= /@supports\s*\(scroll-snap-type:y mandatory\)\s*and\s*\(scroll-snap-stop:always\)\s*\{\s*@media\(hover:none\) and \(pointer:coarse\) and \(prefers-reduced-motion:no-preference\)\s*\{\s*html:has\(body\.home:not\(\.sf-agency-mixed\) \.codela-page-layout > \.sf-agency-widget--studio \+ \.sf-agency-widget--bento\)\s*\{\s*scroll-snap-type:y mandatory;\s*scroll-behavior:auto;\s*\}/;
+assert.match(agencyCSS,touchSnap,'Native touch snap remains scoped to the Agency homepage');
+assert.doesNotMatch(agencyCSS.replace(touchSnap,''),/scroll-snap-type:\s*y\s+mandatory/,'No mandatory snap outside the approved touch homepage scope');
+assert.match(agencyCSS,/@media\(prefers-reduced-motion:reduce\)\s*\{\s*html:has\(body\.home:not\(\.sf-agency-mixed\) \.codela-page-layout > \.sf-agency-widget--studio \+ \.sf-agency-widget--bento\)\s*\{\s*scroll-snap-type:none;/,'Reduced motion keeps snapping disabled');
 
 console.log('Native Codela shell, no Glisse runtime and mobile Agency compositor contracts passed');
 
