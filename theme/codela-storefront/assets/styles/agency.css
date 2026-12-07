@@ -2241,8 +2241,8 @@ body:not(.sf-agency-mixed):not(.home):has(.sf-shell) .codela-page-layout > :is(
 ){
   min-height:calc(100svh - var(--sf-agency-header-clearance,76px));
 }
-/* Proximity snapping is a gentle assist only for successive HOME sections.
-   Not mandatory, no wheel/touch interception, and no snap on long forms. */
+/* Native snap for successive HOME sections only. Desktop keeps its wheel
+   controller; mobile uses mandatory snap stops without JS touch interception. */
 @supports (scroll-snap-type:y proximity){
   html:has(body.home:not(.sf-agency-mixed) .codela-page-layout > .sf-agency-widget--studio + .sf-agency-widget--bento){
     scroll-snap-type:y proximity;
@@ -2250,6 +2250,23 @@ body:not(.sf-agency-mixed):not(.home):has(.sf-shell) .codela-page-layout > :is(
   body.home:not(.sf-agency-mixed) .codela-page-layout > :is(
     .sf-agency-widget--studio,.sf-agency-widget--bento,.sf-agency-widget--info,.sf-agency-widget--process
   ){scroll-snap-align:start;scroll-snap-stop:normal}
+}
+/* Mobile: the compositor owns both the swipe and the stage transition.
+   Mandatory snap stops prevent ordinary scrolling past adjacent sections.
+   Oversized stages remain naturally scrollable within their snap area. */
+@supports (scroll-snap-type:y mandatory) and (scroll-snap-stop:always){
+  @media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+    html:has(body.home:not(.sf-agency-mixed) .codela-page-layout > .sf-agency-widget--studio + .sf-agency-widget--bento){
+      scroll-snap-type:y mandatory;
+      scroll-behavior:auto;
+    }
+    body.home:not(.sf-agency-mixed) .codela-page-layout > :is(
+      .sf-agency-widget--studio,.sf-agency-widget--bento,.sf-agency-widget--info,.sf-agency-widget--process
+    ){scroll-snap-stop:always}
+    body.home:not(.sf-agency-mixed):has(.codela-page-layout > .sf-agency-widget--studio + .sf-agency-widget--bento) .sf-footer{
+      scroll-snap-align:end;
+    }
+  }
 }
 @media(prefers-reduced-motion:reduce){
   html:has(body.home:not(.sf-agency-mixed) .codela-page-layout > .sf-agency-widget--studio + .sf-agency-widget--bento){
