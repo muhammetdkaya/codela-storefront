@@ -9,6 +9,6 @@ permissions:
 jobs:
   audit:
     if: github.actor_id == '58561893' && github.ref == 'refs/heads/ci/dot-deferred-qa'
-    uses: muhammetdkaya/codela-storefront/.github/workflows/deferred-qa.yml@7af65091d98bdce85efbbe382f9a8472be18abff
+    uses: muhammetdkaya/codela-storefront/.github/workflows/deferred-qa.yml@f7b7ee9d32267a88c613415167c4e679f68c97ec
     with:
-      qa_snapshot_sha: '7af65091d98bdce85efbbe382f9a8472be18abff'
+      qa_snapshot_sha: 'f7b7ee9d32267a88c613415167c4e679f68c97ec'
