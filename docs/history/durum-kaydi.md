@@ -2,6 +2,13 @@
 
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
+
+## 17 Aralık 2026 — Ajanlar kendi işini birleştirir
+
+- Bileşen: kurallar. Tema 0.1.467 değişmedi.
+- Biten: Muhammet'in kararıyla ajanlar günlük işi onaya getirmez; testler geçince sahip ajan main'e kendisi birleştirir. Muhammet'in açık onayı yalnız müşteri kanalları (`.releases/`, `/codela-publish`, kararlı tema beslemesi, WordPress.org), gerçek para ve müşteri verisi, ticari ve hukuki kararlar ve toplu silme için gerekir. AGENTS.md "Değişiklik akışı" ve "Roller" güncellendi.
+- Doğrulama: yalnız belge değişikliği. Yayın: yok.
+
 ## 17 Aralık 2026 — AGENTS.md sadeleştirildi (P0-5)
 
 - Bileşen: belgeler. Tema 0.1.467 değişmedi; eklenti değişmedi.

@@ -23,10 +23,10 @@ Bu dosya bu depoda çalışan tüm ajanlar (Codex, Claude ve diğerleri) içindi
 ## Değişiklik akışı
 
 - Her iş ayrı dalda yapılır: `claude/<konu>`, `codex/<konu>` gibi. Bir iş tek ajana atanır; aynı dosyaları eşzamanlı değiştiren iki iş açma.
-- Kod değişiklikleri PR ile gelir ve kullanıcı onayıyla main'e girer. Mevcut çalışma zamanı CSS dosyalarındaki saf CSS değişiklikleri için [docs/deferred-qa-policy.md](docs/deferred-qa-policy.md) içindeki hızlı yol geçerlidir.
-- Yazar kendi işini kabul etmez: bir ajanın işini başka bir ajan veya kullanıcı inceler.
+- Muhammet'in 17 Aralık 2026 kararı: ajanlar işlerini Muhammet'in onayına getirmez. İş dalda yapılır; testler geçince sahip ajan main'e kendisi birleştirir. main'e giren değişiklik codela.dev'e gider; codela.dev test ortamıdır, bozulursa ileri düzeltilir. Muhammet'in açık onayı yalnız müşteri kanalları (`.releases/`, `/codela-publish`, kararlı tema beslemesi, WordPress.org), gerçek para ve müşteri verisi, ticari ve hukuki kararlar ve toplu silme için gerekir. Ayrıntı: `muhammetdkaya/codela` deposundaki `docs/2.1/calisma-modeli.md`. Mevcut çalışma zamanı CSS dosyalarındaki saf CSS değişiklikleri için [docs/deferred-qa-policy.md](docs/deferred-qa-policy.md) içindeki hızlı yol geçerlidir.
+- Bir ajanın işini diğer ajan inceler. Para, ödeme, kişisel veri ve yetki kodunda inceleme birleşmeden önce yapılır; diğer işlerde birleşmeden sonra da olabilir ve bulgu yeni bir düzeltmeyle çözülür.
 - Yetkili yayın zinciri: kullanıcı geliştirmeyi ve yayını yetkilendirdiğinde yeni sürüm normal, güncel main tabanlı PR'a kaydedilir. PR'ın tam head SHA'sı, mevcut main SHA'sı ve artırılan sürüm doğrulanır; depo sahibi hesabıyla PR'a tek satır `/codela-publish HEAD_SHA BASE_SHA VERSION` yazılır. Kod incelemesi, taslak ve eski PR'lar yayınlanmaz. Başarısız kontrolde gerçek neden düzeltilir ve yeni head/base için yetki satırı güncellenir; ana dal değişmişse güvenli rebase ve yeni test gerekir. Ayrıntı: [docs/releases/automatic-release.md](docs/releases/automatic-release.md).
-- CI/yayın güvenlik altyapısı değişiklikleri otomatik yayınlanmaz; ayrı kontrol ve manuel birleştirme gerektirir. WordPress.org yayın yetkisi ayrıdır.
+- CI/yayın güvenlik altyapısı değişiklikleri yetkili yayın zinciriyle otomatik yayınlanmaz; ajan, ilgili sözleşme testlerini çalıştırdıktan sonra elle birleştirir. WordPress.org yayın yetkisi ayrıdır.
 - CI hatasında `Codela CI failure feedback` tarafından açılan `[Codela CI]` Issue kaydını ve Actions loglarını incele. Test veya güvenlik kontrollerini atlama. FTP/release hatasında mevcut dağıtım ve checksum durumunu doğrulamadan tekrar yayınlama. Aynı run için ayrı Issue açma.
 - Ertelenmiş toplu QA: saf CSS canlı yayınlarında uygulama testi beklenmez; PHP/JS/güvenlik ve altyapı testleri korunur. Canlı dağıtıma `[skip ci]` ekleme.
 - Playwright CI hazırlığında `scripts/ci-playwright.py` kullan: kilitli motorları önbellekten kullan, gerçek launch probe başarılıysa apt çalıştırma; Ubuntu runner'da gerekirse resmî imzalı Ubuntu arşiv ve güvenlik kaynaklarıyla sınırlı geçici apt yapılandırması kullan. Browser smoke testlerini veya apt imza denetimini atlama.
@@ -43,7 +43,7 @@ Bu dosya bu depoda çalışan tüm ajanlar (Codex, Claude ve diğerleri) içindi
 ## Roller
 
 - Muhammet (depo sahibi): ürün kararları, yayın onayı ve gerçek müşteri sınırları.
-- Claude ve Codex: görevleri uygular ve birbirinin PR'ını inceler. Ayrıntılı iş bölümü `muhammetdkaya/codela` deposundaki `docs/2.1/calisma-modeli.md` dosyasındadır.
+- Claude ve Codex: görevleri uygular, testleri geçen kendi işlerini main'e birleştirir ve birbirinin işini inceler. Ayrıntılı iş bölümü `muhammetdkaya/codela` deposundaki `docs/2.1/calisma-modeli.md` dosyasındadır.
 - Dot (Codex): bakım, hata ve teknik takip; CI, codela.dev dağıtımları ve açık PR'ları izler, sırası gelen Codex görevini başlatır. Kod yazmaz, PR birleştirmez.
 - Duet (Claude): Muhammet'in bekleyen karar ve onaylarını izler, sırası gelen Claude görevini başlatır. Kod yazmaz, PR birleştirmez.
 
