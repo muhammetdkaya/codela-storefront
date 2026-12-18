@@ -1,0 +1,23 @@
+name: P1-1 public dependency read check
+on:
+  push:
+    branches: ['codex/P1-1-toolkit-okuma']
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Release and feedback contracts
+        run: |
+          python3 tests/codela-release-chain.py
+          python3 tests/codela-ci-feedback.py
+      - name: Read public Toolkit version with this workflow token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/muhammetdkaya/codela/releases/latest --jq 'select(.draft == false and .prerelease == false) | .tag_name' | grep -Ex 'v?[0-9]+\.[0-9]+\.[0-9]+'
