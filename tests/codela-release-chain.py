@@ -106,9 +106,31 @@ class ChainTests(unittest.TestCase):
             with self.assertRaises(RuntimeError): c.stable_dependency_verified("1.2.34")
         with patch.object(c,"file_at",side_effect=file_at), patch.object(c,"repo_api",side_effect=[release,{"object":{"type":"commit","sha":H}}]):
             with self.assertRaises(RuntimeError): c.stable_dependency_verified("1.2.34")
-        with patch.object(c,"THEME",True), patch.object(c,"file_at",return_value=(json.dumps(config).encode(),"blob")), patch.dict(os.environ,{"CODELA_DEPENDENCY_READ_TOKEN":""}), patch.object(c,"stable_dependency_verified",return_value=True) as baseline:
+        with patch.object(c,"THEME",True), patch.object(c,"file_at",return_value=(json.dumps(config).encode(),"blob")), patch.dict(os.environ,{"GH_TOKEN":""}), patch.object(c,"stable_dependency_verified",return_value=True) as baseline:
             c.check_dependency(H)
             baseline.assert_called_once_with("1.2.34")
+
+    def test_public_toolkit_release_requires_current_stable_response(self):
+        config = b'{"requires":{"codela":"1.2.67"}}'
+        current = {"tag_name":"v1.2.67", "draft":False, "prerelease":False}
+        with patch.object(c, "THEME", True), patch.dict(os.environ, {"GH_TOKEN":"fixture"}), \
+                patch.object(c, "file_at", return_value=(config, "blob")), \
+                patch.object(c, "api", return_value=current) as lookup, \
+                patch.object(c, "stable_dependency_verified") as baseline:
+            c.check_dependency(H)
+            lookup.assert_called_once_with("repos/" + c.OWNER + "/codela/releases/latest")
+            for bad in ({"draft":True}, {"prerelease":True}, {"tag_name":"v1.2.66"},
+                        {"tag_name":"latest"}, {"draft":None}):
+                lookup.return_value = {**current, **bad}
+                with self.assertRaises(RuntimeError):
+                    c.check_dependency(H)
+            lookup.side_effect = RuntimeError("read denied")
+            with self.assertRaisesRegex(RuntimeError, "read denied"):
+                c.check_dependency(H)
+            baseline.assert_not_called()
+        workflow = (root/".github/workflows/codela-release-chain.yml").read_text()
+        self.assertNotIn("CODELA_DEPENDENCY_READ_TOKEN", workflow)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", workflow)
 
     def test_no_release_downgrade(self):
         self.assertGreater(c.ver("0.1.432"),c.ver("0.1.430"))
