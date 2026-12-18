@@ -296,17 +296,16 @@ def check_dependency(source):
     required = config["requires"].get("codela")
     if not required:
         return
-    token = os.environ.get("CODELA_DEPENDENCY_READ_TOKEN", "")
-    if token:
-        # Dedicated read-only token used solely for the private plugin release lookup.
-        env = dict(os.environ, GH_TOKEN=token)
-        output = subprocess.check_output(["gh", "api", "repos/" + OWNER + "/codela/releases/latest"], env=env)
-        release = json.loads(output)
+    if os.environ.get("GH_TOKEN"):
+        # The public Toolkit release is readable with this workflow's own token.
+        # An API error must stop the chain, never fall back to a stale release.
+        release = api("repos/" + OWNER + "/codela/releases/latest")
         latest = release["tag_name"].removeprefix("v")
-        require(ver(latest) >= ver(required) and not release.get("draft") and not release.get("prerelease"), "Required Codela plugin release is not available")
+        require(ver(latest) >= ver(required) and release.get("draft") is False
+                and release.get("prerelease") is False, "Required Codela plugin release is not available")
         return
     require(stable_dependency_verified(required),
-            "New Codela minimum requires a read-only CODELA_DEPENDENCY_READ_TOKEN or an independently verified manual release")
+            "A higher Codela minimum requires a verified public release or independent manual verification")
     print("Dependency unchanged or covered by verified stable baseline:", required)
 
 

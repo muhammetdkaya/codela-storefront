@@ -3,6 +3,11 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 18 Aralık 2026 — P1-1 Toolkit sürüm sorgusu
+
+- Storefront 0.1.467 ve Toolkit 1.2.67 değişmedi. [Dal denemesinde](https://github.com/muhammetdkaya/codela-storefront/actions/runs/50203041430) önce 10 yayın ve 4 CI geri bildirim testi geçti. İş akışının kendi jetonu yalnız okuma yetkisiyle herkese açık Toolkit sürümünü v1.2.67 olarak okudu.
+- Ayrı sır aktarımı kaldırıldı. Hatalı yanıtta durma testi eklendi. Güncel sözleşmeler PR koşusunda yeniden denetlenir. Yayın, kararlı besleme değişikliği ve sır silme yok.
+
 ## 17 Aralık 2026 — Ajanlar kendi işini birleştirir
 
 - Bileşen: kurallar. Tema 0.1.467 değişmedi.

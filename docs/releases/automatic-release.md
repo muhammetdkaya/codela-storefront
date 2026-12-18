@@ -20,7 +20,7 @@ Ek güvenlik: aday head, onaylanan main commit'ini içermelidir; squash sonrası
 
 ### Özel eklenti deposu bağımlılığı
 
-Storefront GITHUB_TOKEN başka bir özel depoyu okuyamaz. Değişmeyen/daha düşük eklenti minimumu için mevcut stable manifest, release tag kaynağı, ZIP digest ve kaynak konfigürasyonu eşleşmesi kullanılır. Yeni/yükseltilmiş minimumda eklenti deposuna yalnız Contents: read yetkisi olan ayrı `CODELA_DEPENDENCY_READ_TOKEN` Actions secret'ı veya bağımsız doğrulanmış manuel yayın gerekir; sır eklenmediyse yeni minimum otomatik geçmez. Test ve FTP kontrolleri değişmez.
+Storefront iş akışı kendi GitHub jetonuyla herkese açık Toolkit deposunun son sürümünü okur. Ayrı bir sır gerekmez. Taslak, ön sürüm, eksik durum bilgisi, yetersiz sürüm veya API hatası yayını durdurur. Jetonsuz çalışmada stable manifest, kaynak etiketi, ZIP özeti ve kaynak yapılandırması birlikte doğrulandığında yalnız mevcut veya daha düşük minimum kabul edilir. Test ve FTP kontrolleri değişmez.
 
 ### Tarayıcı CI bağımlılıkları
 

@@ -30,7 +30,7 @@ Bu dosya bu depoda çalışan tüm ajanlar (Codex, Claude ve diğerleri) içindi
 - CI hatasında `Codela CI failure feedback` tarafından açılan `[Codela CI]` Issue kaydını ve Actions loglarını incele. Test veya güvenlik kontrollerini atlama. FTP/release hatasında mevcut dağıtım ve checksum durumunu doğrulamadan tekrar yayınlama. Aynı run için ayrı Issue açma.
 - Ertelenmiş toplu QA: saf CSS canlı yayınlarında uygulama testi beklenmez; PHP/JS/güvenlik ve altyapı testleri korunur. Canlı dağıtıma `[skip ci]` ekleme.
 - Playwright CI hazırlığında `scripts/ci-playwright.py` kullan: kilitli motorları önbellekten kullan, gerçek launch probe başarılıysa apt çalıştırma; Ubuntu runner'da gerekirse resmî imzalı Ubuntu arşiv ve güvenlik kaynaklarıyla sınırlı geçici apt yapılandırması kullan. Browser smoke testlerini veya apt imza denetimini atlama.
-- Özel Codela depo sürüm sorgusundaki HTTP 404 için yetkiyi genişletme veya depoyu açma. Storefront'ta mevcut stable kaynak/digest eşleşmesi yalnız daha önce yayınlanmış eklenti minimumunu karşılar; yükseltilmiş minimum için read-only `CODELA_DEPENDENCY_READ_TOKEN` veya bağımsız doğrulanmış manuel yayın gerekir. Not: `codela` deposu 17 Aralık 2026 itibarıyla herkese açık; bu kuralın hâlâ gerekli olup olmadığı 2.1 görevi P1-1 kapsamında doğrulanacak.
+- Herkese açık Toolkit deposundaki son kararlı sürümü iş akışının kendi jetonuyla oku. Erişim hatasında dur, yetki genişletme. Jetonsuz doğrulamada mevcut stable kaynak ve özet eşleşmesi yalnız önceden yayımlanmış minimumu karşılar.
 
 ## Sürüm ve kayıt kuralları
 
