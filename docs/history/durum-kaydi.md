@@ -3,6 +3,13 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 27 Aralık 2026 — Fiyatı olmayan ürünün kart düğmesi
+
+- Bileşen: tema 0.1.467, sürüm yükseltilmedi; eklenti değişmedi.
+- Biten: fiyatı yazılmamış ürünün listede boş bir daire görünen düğmesi artık ok işaretiyle ürünü açar ve satırın sonunda durur.
+- Doğrulama: `tests/catalog.php` eski kodda düşer, yeni kodda geçer; yerelde 393 pikselde bakıldı.
+- Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
+
 ## 27 Aralık 2026 — Sipariş alındı sayfası
 
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi; eklenti değişmedi. Görev: codela deposunda P1-20.
