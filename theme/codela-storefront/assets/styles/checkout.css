@@ -1098,3 +1098,40 @@ body.woocommerce-checkout .sf-checkout-page .codela-cp-save-option > input[type=
     appearance:auto;-webkit-appearance:auto;background:none!important;
   }
 }
+
+/* Order received. WooCommerce prints the order as its own blocks; this only gives them the
+ * checkout's width, type and cards. Nothing is added to or hidden from the record. */
+body.woocommerce-order-received main.wp-block-group{box-sizing:border-box;width:100%;max-width:640px!important;min-height:55vh;margin:0 auto!important;padding:clamp(24px,5vw,56px) 20px 72px}
+body.woocommerce-order-received main.wp-block-group > *{max-width:none!important;margin:0 0 16px!important}
+body.woocommerce-order-received .wc-block-order-confirmation-status{font-size:16px!important;line-height:1.5;color:var(--sf-muted);text-align:center;padding:8px 0 12px}
+body.sf-order-taken .wc-block-order-confirmation-status::before{content:"";display:block;width:60px;height:60px;margin:0 auto 18px;border-radius:50%;background:var(--sf-ui-success);-webkit-mask:var(--sf-order-tick) center/100% no-repeat;mask:var(--sf-order-tick) center/100% no-repeat;--sf-order-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='30' cy='30' r='28.5' stroke-width='2'/%3E%3Cpath stroke-width='3' d='m20 31 7 7 14-16'/%3E%3C/svg%3E")}
+body.woocommerce-order-received .wc-block-order-confirmation-status :is(h1,p){margin:0;font-size:inherit;line-height:inherit}
+body.woocommerce-order-received .wc-block-order-confirmation-status h1{margin-bottom:6px;color:var(--sf-ui-ink);font-size:clamp(26px,7vw,32px);font-weight:600;line-height:1.2;letter-spacing:-.03em}
+body.woocommerce-order-received main :is(.wc-block-order-confirmation-summary,.wc-block-order-confirmation-totals-wrapper,.wc-block-order-confirmation-downloads-wrapper,.wc-block-order-confirmation-shipping-wrapper,.wc-block-order-confirmation-billing-wrapper,.wc-block-order-confirmation-additional-fields-wrapper,.woocommerce-bacs-bank-details){box-sizing:border-box;padding:18px 18px 8px;border:1px solid var(--sf-ui-border);border-radius:20px;background:var(--sf-ui-surface);color:var(--sf-ui-ink);font-size:15px;line-height:1.5}
+body.woocommerce-order-received main h2{margin:0 0 6px;color:var(--sf-ui-ink);font-size:18px!important;font-weight:600;line-height:1.35;letter-spacing:-.02em}
+body.woocommerce-order-received .wc-block-order-confirmation-summary{padding-block:4px!important}
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list{display:block;margin:0;padding:0;border:0;list-style:none}
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list-item{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;padding:13px 0;border:0;font-size:15px}
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list-item + li{border-top:1px solid var(--sf-ui-border)}
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list-item__key{flex:none;color:var(--sf-muted);font-weight:400!important}
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list-item__value{min-width:0;overflow-wrap:anywhere;text-align:right;font-weight:500}
+body.woocommerce-order-received .wc-block-order-confirmation-totals__table{width:100%;margin:0;border:0;border-collapse:collapse;font-size:15px}
+body.woocommerce-order-received .wc-block-order-confirmation-totals__table :is(th,td){padding:12px 0;border:0;border-top:1px solid var(--sf-ui-border);background:none;font-weight:400;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+body.woocommerce-order-received .wc-block-order-confirmation-totals__table :is(th,td):last-child{padding-left:16px;text-align:right;white-space:nowrap}
+body.woocommerce-order-received .wc-block-order-confirmation-totals__table thead{display:none}
+body.woocommerce-order-received .wc-block-order-confirmation-totals__table tfoot tr:last-child :is(th,td){font-size:17px;font-weight:600}
+body.woocommerce-order-received .wc-block-order-confirmation-totals__table a{color:inherit;text-decoration:none}
+body.woocommerce-order-received .wc-block-order-confirmation-address-wrapper{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+body.woocommerce-order-received .wc-block-order-confirmation-address-wrapper > .wp-block-column:empty{display:none}
+body.woocommerce-order-received :is(.wc-block-order-confirmation-shipping-address,.wc-block-order-confirmation-billing-address){margin:0;padding:0;border:0}
+body.woocommerce-order-received :is(.wc-block-order-confirmation-shipping-address,.wc-block-order-confirmation-billing-address) address{margin:0 0 10px;padding:0;border:0;color:var(--sf-muted);font-size:15px;font-style:normal;line-height:1.6}
+body.woocommerce-order-received .wc-block-order-confirmation-status__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:18px}
+body.woocommerce-order-received .wc-block-order-confirmation-status__actions a{display:inline-flex;align-items:center;min-height:var(--sf-ui-hit);padding:0 20px;border-radius:var(--sf-ui-button-radius);background:var(--sf-ui-button-tonal);color:var(--sf-ui-ink);font-weight:600;text-decoration:none}
+/* Whoever pays by bank transfer needs the account before anything else on the page. */
+body.woocommerce-order-received main.wp-block-group:has(.woocommerce-bacs-bank-details){display:flex;flex-direction:column}
+body.woocommerce-order-received main.wp-block-group:has(.woocommerce-bacs-bank-details) > :not(.wc-block-order-confirmation-status,.wc-block-order-confirmation-summary,.wc-block-order-confirmation-additional-information){order:1}
+body.woocommerce-order-received .wc-bacs-bank-details-account-name{margin:0;color:var(--sf-ui-ink);font-size:15px!important;font-weight:500;line-height:1.5}
+body.woocommerce-order-received .wc-bacs-bank-details{display:block;margin:6px 0 0;padding:0;border:0;list-style:none}
+body.woocommerce-order-received .wc-bacs-bank-details li{display:block;float:none;margin:0;padding:11px 0;border:0;border-top:1px solid var(--sf-ui-border);color:var(--sf-muted);font-size:14px;line-height:1.5;text-transform:none}
+body.woocommerce-order-received .wc-bacs-bank-details li strong{display:block;color:var(--sf-ui-ink);font-size:16px;font-weight:500;overflow-wrap:anywhere;user-select:all}
+body.woocommerce-order-received .wc-block-order-confirmation-additional-information > * + *{margin-top:24px}

@@ -207,6 +207,15 @@ function codela_sf_checkout_skeleton_allowed(): bool {
             && ( is_wc_endpoint_url( 'order-pay' ) || is_wc_endpoint_url( 'order-received' ) ) );
 }
 
+/** The order received page shows its tick only for an order that stands: not for one that failed, was cancelled or still waits for its card. */
+add_filter( 'body_class', static function( array $classes ): array {
+    if ( ! function_exists( 'is_order_received_page' ) || ! is_order_received_page() ) { return $classes; }
+    $order = wc_get_order( absint( get_query_var( 'order-received' ) ) );
+    $key   = isset( $_GET['key'] ) && is_string( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The order's own key, compared only.
+    if ( $order && '' !== $key && hash_equals( $order->get_order_key(), $key ) && ! $order->has_status( [ 'failed', 'cancelled', 'refunded', 'pending', 'checkout-draft' ] ) ) { $classes[] = 'sf-order-taken'; }
+    return $classes;
+} );
+
 /**
  * This is the SAME HTML fragment used by navigation-feedback.js. A skeleton
  * is server-rendered before the shell, without introducing a second Woo form.
