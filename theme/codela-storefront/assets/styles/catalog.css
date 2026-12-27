@@ -74,6 +74,8 @@ body:not(.codela-my-account-layout) .sf-content ul.products > li.product .sf-pro
   --sf-ui-button-height:var(--sf-ui-hit);--sf-ui-button-font-size:12px;
   --sf-ui-button-padding-y:8px;--sf-ui-button-padding-x:12px;
 }
+/* Without a price beside it the round button still stands at the end of the row. */
+body:not(.codela-my-account-layout) .sf-content ul.products > li.product .sf-product-card-footer > .button:is(.product_type_simple,.product_type_variable){grid-column:2}
 /* The icon on a product card is a small action indicator, not another cart
    navigation badge. Keep Woo's native 44px hit target, but paint only a
    36px glass disc and an 18px glyph. This is scoped to purchasable simple

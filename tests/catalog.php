@@ -75,6 +75,9 @@ $fallback = codela_sf_catalog_image_attributes(['src'=>'native.png','srcset'=>'n
 check( $fallback['src']==='native.png' && $fallback['srcset']==='native.png 400w' && $fallback['fetchpriority']==='low', 'Unoptimized related card retains native image' );
 $in_card_image = false;
 check( codela_sf_catalog_image_attributes(['fetchpriority'=>'high']) === ['fetchpriority'=>'high'], 'Hero priority remains unchanged' );
+foreach ( [ 'shopping-cart-plus' => new WC_Product( 1 ), 'arrow-right' => new WC_Product( 2, true, 'simple', true, false ), '' => new WC_Product( 3, true, 'external' ) ] as $icon => $item ) {
+    check( codela_sf_catalog_action_icon( $item ) === $icon, 'Card button always has an icon or its own words: ' . $icon );
+}
 echo "Shared native catalog context, error recovery and search boundaries passed.\n";
 
 codela_sf_catalog_layout();
