@@ -357,6 +357,9 @@
       // Codela's "tell me when it is back" takes the place of the missing buy button.
       var waiting = unavailable && summary.querySelector(':scope > .codela-waiting:not([hidden])');
       if (waiting) move(waiting, heading);
+      // An offer of the shop is one line under the name, away from the buy button.
+      var offer = summary.querySelector('.codela-basket-rule');
+      if (offer) move(offer, heading);
       var notices = document.querySelector('.woocommerce-notices-wrapper');
       if (notices && !product.contains(notices)) move(notices, content);
       // Keep the original summary/form hierarchy, extension inputs, native

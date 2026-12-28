@@ -3,6 +3,13 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 28 Aralık 2026 — Sepette indirim satırı
+
+- Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-67.
+- Biten: açılan sepette ve sepet sayfasında, uygulanan kupon ya da mağaza kampanyası ödemeye geçmeden görünür ("3 al 2 öde −990 ₺"); ara toplam indirim düşülmüş hâlidir. Telefonda ürün panelinde kampanya, ürün adının altında tek satırdır.
+- Doğrulama: sepet testleri (`cart-*`, `product-sheet-*`), yerelde 393 ve 1280 piksel.
+- Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
+
 ## 28 Aralık 2026 — Hizmet ve dosya satışında ödeme adımları
 
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-64.

@@ -258,7 +258,26 @@ export function createCartController({ $, config, t, getCurrent, getDialog, open
         updateCartBusy();
         $('.sf-cart-bottom').hidden = !cartVisible() || !data.items.length;
         const subtotal = Number(data.totals.total_items) + (config().taxInclusive ? Number(data.totals.total_items_tax) : 0);
-        $('#sf-subtotal').textContent = money(subtotal,data.totals);
+        // What a coupon or an offer of the shop takes off is said here already, not first at checkout.
+        const off = totals => Number(totals.total_discount || 0) + (config().taxInclusive ? Number(totals.total_discount_tax || 0) : 0);
+        const savings = $('#sf-cart-savings');
+        const coupons = (data.coupons || []).filter(coupon => off(coupon.totals || {}) > 0);
+        // A page kept from before this line existed has no place for it.
+        if (savings) {
+            savings.hidden = !coupons.length;
+            savings.replaceChildren(...coupons.map(coupon => {
+                const line = document.createElement('div');
+                const name = document.createElement('span');
+                const amount = document.createElement('strong');
+                const code = decode(coupon.code);
+                // A code is printed in capitals; an offer has a name of its own.
+                name.textContent = /\s/.test(code) ? code : code.toLocaleUpperCase('en');
+                amount.textContent = '−' + money(off(coupon.totals), coupon.totals);
+                line.append(name, amount);
+                return line;
+            }));
+        }
+        $('#sf-subtotal').textContent = money(Math.max(0, subtotal - off(data.totals)),data.totals);
         if (cartVisible()) $('#sf-status').textContent = (data.errors || []).map(e => decode(e.message)).join(' ');
     }
     function updateCartBusy() {

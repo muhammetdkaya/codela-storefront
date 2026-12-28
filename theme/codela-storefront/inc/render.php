@@ -297,6 +297,7 @@ function codela_sf_header(): string {
             <div class="sf-cart-bottom" hidden>
                 <?php // One plugin-owned shipping message, relocated to the purchasing area. ?>
                 <div id="sf-cart-progress" class="sf-cart-progress" hidden></div>
+                <div id="sf-cart-savings" hidden></div>
                 <?php if ( $commerce_available ) : ?><a class="sf-cart-checkout-command sf-ui-button sf-ui-button--primary sf-primary sf-ui-pressable" href="<?php echo esc_url( codela_sf_checkout_url() ); ?>">
                     <span class="sf-cart-checkout-total"><span><?php esc_html_e( 'Subtotal', 'codela-storefront' ); ?></span><strong id="sf-subtotal"></strong></span>
                     <span class="sf-cart-checkout-label"><?php esc_html_e( 'Checkout', 'codela-storefront' ); ?><?php echo codela_sf_icon( 'arrow-right' ); ?></span>
