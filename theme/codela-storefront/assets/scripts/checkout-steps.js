@@ -323,7 +323,9 @@
                 const selected = rates?.querySelector('input[type="radio"]:checked, option:checked, input[type="hidden"]');
                 const label = selected?.id ? rates?.querySelector('label[for="' + CSS.escape(selected.id) + '"]') : null;
                 const fallback = selected?.closest('label') || selected?.closest('li')?.querySelector('label') || rates?.querySelector('li:has(input:checked) label, li:has(input[type="hidden"]) label');
-                const methodText = (label?.textContent || fallback?.textContent || (selected?.tagName === 'OPTION' ? selected.textContent : '') || '').replace(/\s+/g, ' ').trim();
+                // A line of explanation under the name (<small>) belongs to the choice, not to the summary.
+                const nameOf = node => { const copy = node?.cloneNode(true); copy?.querySelectorAll('small').forEach(note => note.remove()); return copy?.textContent; };
+                const methodText = (nameOf(label) || nameOf(fallback) || (selected?.tagName === 'OPTION' ? selected.textContent : '') || '').replace(/\s+/g, ' ').trim();
                 // Gönderim is already the row heading. Avoid repeating it.
                 const isFree = /^(?:ücretsiz(?:\s+(?:gönderim|kargo))?|free shipping)(?:\s*[:\-–]\s*(?:₺\s*)?0(?:[,.]0{1,2})?)?$/i.test(methodText);
                 const text = isFree ? (document.documentElement.lang.toLowerCase().startsWith('tr') ? 'Ücretsiz' : 'Free') : methodText;
