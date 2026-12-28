@@ -498,6 +498,7 @@ add_action( 'wp_enqueue_scripts', function() {
         wp_add_inline_script( 'codela-storefront-checkout-steps', 'window.codelaSFCheckoutSteps=' . wp_json_encode( [
             'details' => __( 'Customer details', 'codela-storefront' ),
             'delivery' => __( 'Delivery preferences', 'codela-storefront' ),
+            'orderNote' => __( 'Order note', 'codela-storefront' ),
             'payment' => __( 'Payment', 'codela-storefront' ),
             'steps' => __( 'Checkout progress', 'codela-storefront' ),
             'step' => __( 'Step', 'codela-storefront' ),
@@ -512,7 +513,7 @@ add_action( 'wp_enqueue_scripts', function() {
             'couponHint' => __( 'Have a code? Apply it here.', 'codela-storefront' ),
             'couponField' => __( 'Discount code', 'codela-storefront' ),
             'privacyUrl' => function_exists( 'get_privacy_policy_url' ) ? esc_url_raw( (string) get_privacy_policy_url() ) : '',
-        ] ) . ';', 'before' );
+        ] + codela_sf_basket_kind() ) . ';', 'before' );
     }
     if ( codela_sf_is_account_context() ) {
         wp_enqueue_style( 'codela-storefront-account', $root_uri . 'styles/account.css', [ 'codela-storefront-components' ], $style_version );

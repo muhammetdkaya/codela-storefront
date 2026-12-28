@@ -175,7 +175,7 @@ body.sf-checkout-steps-active .sf-checkout-stepper{
  cursor:pointer;
 }
 .sf-checkout-step-back[hidden]{display:none!important}
-.sf-checkout-step-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:13px}
+.sf-checkout-step-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin-top:13px}
 .sf-checkout-step-track>span{display:block;height:4px;border-radius:999px;background:rgba(0,0,0,.12)}
 .sf-checkout-step-track>span.is-complete{background:var(--sf-ui-ink)}
 .sf-checkout-step-error{margin:12px 0 0;font-size:12px;color:var(--sf-ui-danger);line-height:1.45}
@@ -1135,3 +1135,7 @@ body.woocommerce-order-received .wc-bacs-bank-details{display:block;margin:6px 0
 body.woocommerce-order-received .wc-bacs-bank-details li{display:block;float:none;margin:0;padding:11px 0;border:0;border-top:1px solid var(--sf-ui-border);color:var(--sf-muted);font-size:14px;line-height:1.5;text-transform:none}
 body.woocommerce-order-received .wc-bacs-bank-details li strong{display:block;color:var(--sf-ui-ink);font-size:16px;font-weight:500;overflow-wrap:anywhere;user-select:all}
 body.woocommerce-order-received .wc-block-order-confirmation-additional-information > * + *{margin-top:24px}
+/* Only services in the basket: the second step is the note alone, there is no delivery to choose. */
+body.sf-checkout-steps-active.sf-checkout-nothing-travels.sf-checkout-step-2 .sf-checkout-page form.checkout>#order_review{display:none!important}
+body.sf-checkout-steps-active.sf-checkout-nothing-travels.sf-checkout-step-2 .sf-checkout-page .woocommerce-additional-fields>.sf-checkout-note-row{display:none!important}
+body.sf-checkout-steps-active.sf-checkout-nothing-travels.sf-checkout-step-2 .sf-checkout-page .woocommerce-additional-fields[data-sf-note-open="true"] .sf-checkout-note-fields{padding-top:14px!important;border-top:1px solid var(--sf-ui-border)!important;border-radius:18px}

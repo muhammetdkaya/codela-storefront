@@ -67,3 +67,20 @@ function codela_sf_register_cart_shipping_extension(): void {
 }
 add_action( 'woocommerce_blocks_loaded', 'codela_sf_register_cart_shipping_extension', 20 );
 add_action( 'init', 'codela_sf_register_cart_shipping_extension', 30 );
+
+/**
+ * What the checkout steps are for: 'travels' is '0' when the basket holds only
+ * services and files, 'note' is '0' when it holds only files. Strings, because
+ * the browser reads the labels of the steps from the same list.
+ */
+function codela_sf_basket_kind(): array {
+    $travels = false;
+    $note    = false;
+    $lines   = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart() : [];
+    foreach ( $lines as $line ) {
+        $product = $line['data'] ?? null;
+        if ( ! $product instanceof WC_Product || $product->needs_shipping() ) { $travels = true; }
+        elseif ( ! $product->is_downloadable() ) { $note = true; }
+    }
+    return [ 'travels' => $travels || ! $lines ? '1' : '0', 'note' => $note || $travels || ! $lines ? '1' : '0' ];
+}
