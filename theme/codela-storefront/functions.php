@@ -70,6 +70,7 @@ add_filter( 'body_class', static function( $classes ) {
     }
     $settings = function_exists( 'codela_theme_settings' ) ? codela_theme_settings() : [];
     if ( 'agency' === ( $settings['site_experience'] ?? 'commerce' ) ) { $classes[] = 'sf-site-agency'; }
+    if ( 'plain' !== codela_sf_shop_style() ) { $classes[] = 'sf-style-' . codela_sf_shop_style(); }
     return $classes;
 } );
 
@@ -353,6 +354,9 @@ add_action( 'wp_enqueue_scripts', function() {
         wp_register_style( $handle, $source, $dependencies, $style_version );
         wp_enqueue_style( $handle );
         $dependencies = [ $handle ];
+    }
+    if ( 'plain' !== codela_sf_shop_style() ) {
+        wp_enqueue_style( 'codela-storefront-shop-style', $root_uri . 'styles/shop-style.css', [ 'codela-storefront-components' ], $style_version );
     }
     if ( is_home() || is_singular( 'post' ) || ( is_archive() && ! ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) ) ) {
         wp_enqueue_style( 'codela-storefront-journal', $root_uri . 'styles/journal.css', [ 'codela-storefront-components' ], $style_version );

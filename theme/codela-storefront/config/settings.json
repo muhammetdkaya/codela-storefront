@@ -53,6 +53,18 @@
       "description": "Tüm şablonlarda ortak tasarım tercihleri.",
       "fields": [
         {
+          "id": "shop_style",
+          "type": "select",
+          "default": "plain",
+          "label": "Vitrin stili",
+          "description": "Başlıkların yazısını, köşeleri ve zemin rengini birlikte değiştirir. Harici font indirilmez.",
+          "options": {
+            "plain": "Sade",
+            "classic": "Klasik",
+            "modern": "Modern"
+          }
+        },
+        {
           "id": "site_font",
           "type": "select",
           "default": "system",

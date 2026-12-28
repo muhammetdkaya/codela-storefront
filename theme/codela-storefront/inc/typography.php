@@ -21,6 +21,13 @@ function codela_sf_site_font(): string {
     return array_key_exists( $id, codela_sf_font_families() ) ? $id : 'system';
 }
 
+/** The look of a shop: plain, classic or modern. An agency site keeps its own. */
+function codela_sf_shop_style(): string {
+    $settings = function_exists( 'codela_theme_settings' ) ? codela_theme_settings() : [];
+    $style    = is_array( $settings ) && 'agency' !== ( $settings['site_experience'] ?? 'commerce' ) ? ( $settings['shop_style'] ?? 'plain' ) : 'plain';
+    return in_array( $style, [ 'classic', 'modern' ], true ) ? $style : 'plain';
+}
+
 /**
  * WP 6.5+ generates the shared --wp--preset--font-family--sf-site token.
  * Every theme-owned font declaration references this token, so changing
