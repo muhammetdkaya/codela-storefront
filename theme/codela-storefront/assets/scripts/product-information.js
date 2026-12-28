@@ -354,6 +354,9 @@
       // Only an unavailable product needs an availability row in the purchase summary.
       var unavailable = summary.querySelector(':scope > .stock.out-of-stock');
       if (unavailable) move(unavailable, heading);
+      // Codela's "tell me when it is back" takes the place of the missing buy button.
+      var waiting = unavailable && summary.querySelector(':scope > .codela-waiting:not([hidden])');
+      if (waiting) move(waiting, heading);
       var notices = document.querySelector('.woocommerce-notices-wrapper');
       if (notices && !product.contains(notices)) move(notices, content);
       // Keep the original summary/form hierarchy, extension inputs, native
