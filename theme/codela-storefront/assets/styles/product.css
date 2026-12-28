@@ -527,6 +527,10 @@ body.single-product:has(#sf-panel[open],.pswp--open) .sf-product-plugin-footer{v
 @media(prefers-reduced-motion:reduce){.sf-product-sheet-scrim{transition:none}}
 .sf-product-sheet-heading > :is(.sf-product-shipping-summary,.out-of-stock){grid-column:1/-1;margin:4px 0 0;font-size:12px;line-height:1.4}
 .sf-product-sheet-heading > .codela-waiting{grid-column:1/-1;max-width:none;margin:10px 0 0}
+.sf-product-sheet-heading > .codela-basket-rule{grid-column:1/-1;margin:6px 0 0!important;padding:0!important;gap:6px!important;border:0!important;color:#1a7a4c;font-size:13px!important}
+.sf-product-sheet-heading > .codela-basket-rule svg{width:16px;height:16px}
+.sf-product-sheet-heading > .codela-basket-rule br{display:none}
+.sf-product-sheet-heading > .codela-basket-rule strong{margin-right:5px;font-weight:600}
 .sf-product-sheet-heading > .codela-waiting .codela-waiting-head{margin:0 0 6px;font-size:14px}
 .sf-product-sheet-heading > .codela-waiting .codela-waiting-note{margin-top:6px;font-size:12px}
 body.single-product .stock.in-stock{display:none}

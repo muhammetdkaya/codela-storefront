@@ -958,6 +958,10 @@ body{background:var(--sf-ui-page);margin:0;-webkit-font-smoothing:antialiased}
   max-width:780px;
 }
 :is(#sf-panel.is-cart-panel,.sf-cart-page-panel) #sf-cart-progress[hidden]{display:none!important}
+:is(#sf-panel.is-cart-panel,.sf-cart-page-panel) #sf-cart-savings{display:grid;gap:4px;max-width:780px;margin:0 auto 12px}
+:is(#sf-panel.is-cart-panel,.sf-cart-page-panel) #sf-cart-savings[hidden]{display:none}
+:is(#sf-panel.is-cart-panel,.sf-cart-page-panel) #sf-cart-savings>div{display:flex;justify-content:space-between;gap:12px;color:#1a7a4c;font-size:14px;line-height:1.4}
+:is(#sf-panel.is-cart-panel,.sf-cart-page-panel) #sf-cart-savings strong{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
 :is(#sf-panel.is-cart-panel,.sf-cart-page-panel) #sf-cart-progress .cdl-fsb{
   margin:0;padding:0;border:0;border-radius:0;
   background:transparent;box-shadow:none;
