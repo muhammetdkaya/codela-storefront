@@ -21,6 +21,13 @@ assert.equal(safeURL('data:text/html,x'),'');
 assert.equal(safeURL('/product/?q=<x>'),'https://store.test/product/?q=%3Cx%3E');
 assert.equal(safeURL('https://store.test/cart/'),'https://store.test/cart/');
 assert.match(money('1000',{currency_minor_unit:2,currency_code:'TRY'}),/10,00/);
+const lira={currency_minor_unit:2,currency_code:'TRY',currency_decimal_separator:',',currency_thousand_separator:'.',currency_prefix:'',currency_suffix:' ₺'};
+assert.equal(money('123456789',lira),'1.234.567,89 ₺');
+assert.equal(money('0',lira),'0,00 ₺');
+assert.equal(money('-129900',lira),'-1.299,00 ₺');
+assert.equal(money('129900',{...lira,currency_prefix:'₺',currency_suffix:''}),'₺1.299,00');
+assert.equal(money('1300',{...lira,currency_minor_unit:0,currency_thousand_separator:''}),'1300 ₺');
+assert.equal(money('5',{...lira,currency_minor_unit:2,currency_prefix:'&#8378;',currency_suffix:''}).endsWith('0,05'),true);
 for (const feature of ['search-controller.js','cart-controller.js']) {
  const src=fs.readFileSync('theme/codela-storefront/assets/scripts/'+feature,'utf8');
  assert.ok(src.includes("from 'codela-storefront/format'"),feature+' imports the shared formatter');
