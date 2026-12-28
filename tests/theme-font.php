@@ -28,6 +28,13 @@ font_test( in_array( $field['options']['system'], [ 'System', 'Sistem' ], true )
 font_test( $json['styles']['typography']['fontFamily'] === 'var:preset|font-family|sf-site', 'Global typography uses one semantic preset' );
 font_test( $json['settings']['typography']['fontFamilies'][0]['slug'] === 'sf-site', 'Editable preset exists' );
 font_test( isset( $GLOBALS['font_test_filters']['wp_theme_json_data_theme'] ), 'Theme filter registered' );
+$style_fields = array_values( array_filter( $appearance[0]['fields'], static fn( $field ) => $field['id'] === 'shop_style' ) );
+font_test( count( $style_fields ) === 1 && 'plain' === $style_fields[0]['default'] && [ 'plain', 'classic', 'modern' ] === array_keys( $style_fields[0]['options'] ), 'Shop style offers three looks and starts plain' );
+foreach ( [ [ [], 'plain' ], [ [ 'shop_style' => 'classic' ], 'classic' ], [ [ 'shop_style' => 'modern' ], 'modern' ], [ [ 'shop_style' => 'x" onload="' ], 'plain' ], [ [ 'shop_style' => [ 'modern' ] ], 'plain' ], [ [ 'shop_style' => 'modern', 'site_experience' => 'agency' ], 'plain' ] ] as [ $options, $style ] ) {
+    $GLOBALS['font_test_options'] = $options;
+    font_test( $style === codela_sf_shop_style(), 'Shop style: ' . $style );
+}
+$GLOBALS['font_test_options'] = [];
 foreach ( [ [], [ 'site_font' => 'system' ], [ 'site_font' => 'arial' ],
     [ 'site_font' => 'system; font-size:999px' ], [ 'site_font' => 123 ] ] as $options ) {
     $GLOBALS['font_test_options'] = $options;

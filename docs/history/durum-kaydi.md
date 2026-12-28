@@ -3,6 +3,13 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 28 Aralık 2026 — Vitrin stili: sade, klasik, modern
+
+- Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-70.
+- Biten: Görünüm ayarlarına "Vitrin stili" (`shop_style`). Klasik: serif başlık, köşeli düğme ve kart, sıcak zemin. Modern: kalın başlık, beyaz zemin, büyük köşeler. Sade bugünkü görünümdür ve ek dosya yüklemez; diğerleri `styles/shop-style.css` ile gelir. Harici font indirilmez. Ajans sitesinde stil uygulanmaz.
+- Doğrulama: `tests/theme-font.php`; yerelde ana sayfa, mağaza, ürün, sepet ve ödeme.
+- Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
+
 ## 28 Aralık 2026 — Sepette indirim satırı
 
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-67.
