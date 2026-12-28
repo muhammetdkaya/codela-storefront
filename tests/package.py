@@ -79,7 +79,7 @@ class Tests(unittest.TestCase):
         fields=[field["id"] for section in schema["sections"] for field in section["fields"]]
         self.assertEqual(len(fields),len(set(fields)))
         self.assertEqual({f["id"] for f in sections["performance"]["fields"]},{"woo_lightweight_enabled","first_entry_feedback_enabled","early_html_streaming_enabled"})
-        self.assertEqual({f["id"] for f in sections["appearance"]["fields"]},{"site_font","glass_v2_enabled","menu_design","account_design","mobile_dock_enabled","mobile_footer_hidden","footer_text"})
+        self.assertEqual({f["id"] for f in sections["appearance"]["fields"]},{"shop_style","site_font","glass_v2_enabled","menu_design","account_design","mobile_dock_enabled","mobile_footer_hidden","footer_text"})
         self.assertTrue({"accent_color","corner_style"}.isdisjoint(fields),"Shared appearance has a single plugin owner")
         self.assertTrue({"footer_text","mobile_footer_hidden","mobile_dock_enabled","product_gallery_thumbnails","account_downloads_enabled"}.issubset(set(fields)))
         mobile_footer=next(field for field in sections["appearance"]["fields"] if field["id"]=="mobile_footer_hidden")
