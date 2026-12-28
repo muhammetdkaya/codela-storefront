@@ -23,7 +23,12 @@
 
         const labels = window.codelaSFCheckoutSteps || {};
         const read = (key, fallback) => typeof labels[key] === 'string' && labels[key] ? labels[key] : fallback;
-        const stepNames = [read('details', 'Details'), read('delivery', 'Delivery'), read('payment', 'Payment')];
+        // Nothing travels when the basket holds only services and files: a file goes
+        // straight to payment, a service keeps the page for the customer's note.
+        const travels = labels.travels !== '0';
+        const steps = travels || labels.note !== '0' ? [1, 2, 3] : [1, 3];
+        document.body.classList.toggle('sf-checkout-nothing-travels', !travels);
+        const stepNames = [read('details', 'Details'), travels ? read('delivery', 'Delivery') : read('orderNote', 'Order note'), read('payment', 'Payment')];
         const nextNames = [read('continue', 'Continue'), read('toPayment', 'Continue to payment')];
         const stepper = document.createElement('section');
         stepper.className = 'sf-checkout-stepper';
@@ -37,7 +42,7 @@
                 '<button type="button" class="sf-checkout-step-back" hidden></button>' +
             '</div>' +
             '<div class="sf-checkout-step-track" aria-hidden="true">' +
-                '<span></span><span></span><span></span>' +
+                '<span></span>'.repeat(steps.length) +
             '</div>' +
             '<p class="sf-checkout-step-error" role="alert" hidden></p>';
 
@@ -256,7 +261,8 @@
             fields.id = 'sf-checkout-note-fields';
             fields.classList.add('sf-checkout-note-fields');
             section.prepend(row);
-            toggle.checked = Boolean(textarea.value.trim());
+            // On its own page the note stands open: there is nothing else to look at.
+            toggle.checked = !travels || Boolean(textarea.value.trim());
             const sync = () => {
                 section.dataset.sfNoteOpen = toggle.checked ? 'true' : 'false';
                 toggle.setAttribute('aria-expanded', String(toggle.checked));
@@ -365,19 +371,19 @@
         }
 
         function showStep(value, scroll = true) {
-            step = Math.max(1, Math.min(3, value));
+            step = steps.includes(value) ? value : steps[value < 2 ? 0 : steps.length - 1];
             document.body.classList.add('sf-checkout-steps-active');
             for (const n of [1, 2, 3]) document.body.classList.toggle('sf-checkout-step-' + n, n === step);
             headerTitle.textContent = stepNames[step - 1];
-            index.textContent = read('step', 'Step') + ' ' + step + ' / 3';
+            index.textContent = read('step', 'Step') + ' ' + (steps.indexOf(step) + 1) + ' / ' + steps.length;
             back.hidden = step === 1;
             backCopy.textContent = read('backCompact',
                 document.documentElement.lang.toLowerCase().startsWith('tr') ? 'Önceki' : 'Previous');
             back.setAttribute('aria-label', read('back', 'Previous step'));
             next.hidden = step === 3;
-            if (step !== 3) nextLabel.textContent = nextNames[step - 1];
+            if (step !== 3) nextLabel.textContent = nextNames[steps[steps.indexOf(step) + 1] === 3 ? 1 : 0];
             totalLabel.textContent = step === 3 ? read('total', 'Total') : read('estimated', 'Estimated total');
-            progress.forEach((node, i) => node.classList.toggle('is-complete', i < step));
+            progress.forEach((node, i) => node.classList.toggle('is-complete', i <= steps.indexOf(step)));
             error.hidden = true;
             error.textContent = '';
             syncTotal();
@@ -446,9 +452,9 @@
         }
 
         next.addEventListener('click', function () {
-            if (step < 3 && canAdvance()) showStep(step + 1);
+            if (step < 3 && canAdvance()) showStep(steps[steps.indexOf(step) + 1]);
         });
-        back.addEventListener('click', function () { showStep(step - 1); });
+        back.addEventListener('click', function () { showStep(steps[steps.indexOf(step) - 1]); });
         // If an address field becomes required after Woo changes the customer
         // type or shipping destination, native constraint validation must
         // reveal its original phase instead of targeting a hidden control.

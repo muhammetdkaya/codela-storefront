@@ -43,6 +43,7 @@ return [ 'project-id-version' => 'Codela Storefront 0.1.0', 'language' => 'tr_TR
 
 'Customer details' => 'Bilgiler',
 'Delivery preferences' => 'Teslimat',
+'Order note' => 'Sipariş notu',
 'Payment' => 'Ödeme',
 'Checkout progress' => 'Ödeme aşamaları',
 'Step' => 'Adım',

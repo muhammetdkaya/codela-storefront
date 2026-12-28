@@ -3,6 +3,13 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 28 Aralık 2026 — Hizmet ve dosya satışında ödeme adımları
+
+- Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-64.
+- Biten: sepette yalnız indirilecek dosya varsa ödeme iki adımdır (Bilgiler, Ödeme). Yalnız hizmet varsa ikinci adımın adı "Sipariş notu" olur ve not alanı açık durur; teslimat kutusu görünmez. Kargoyla giden bir ürün varsa sayfa eskisi gibidir. Sepetin ne taşıdığını `codela_sf_basket_kind()` söyler.
+- Doğrulama: `tests/checkout-steps-browser.cjs`; yerelde hizmet, dosya ve kargolu ürünle siparişin sonuna kadar, 393 ve 1280 piksel.
+- Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
+
 ## 28 Aralık 2026 — Sayfanın altında ETBİS linki
 
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-60.
