@@ -3,6 +3,13 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 28 Aralık 2026 — Fiyattaki ₺ işaretinin yeri
+
+- Bileşen: tema 0.1.467, sürüm yükseltilmedi; eklenti değişmedi. Görev: codela deposunda P1-57.
+- Biten: açılan sepette ve aramada fiyat, mağazanın para birimi ayarına göre yazılır (`1.299,00 ₺`). Önceden işaretin yerini tarayıcının dili seçiyordu, sayfadaki fiyatla tutmuyordu.
+- Doğrulama: `tests/format.cjs`; yerelde sepet ve arama.
+- Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
+
 ## 27 Aralık 2026 — Fiyatı olmayan ürünün kart düğmesi
 
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi; eklenti değişmedi.
