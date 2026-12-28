@@ -3,6 +3,13 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 28 Aralık 2026 — Sayfanın altında ETBİS linki
+
+- Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-60.
+- Biten: mağaza sahibi panelde ETBİS linkini eklediyse, sayfanın altındaki yasal bağlantılarda "ETBİS" görünür. Eklenmediyse hiçbir şey değişmez.
+- Doğrulama: yerelde ana sayfa.
+- Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
+
 ## 28 Aralık 2026 — Tükenen üründe "Gelince haber ver"
 
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-58.

@@ -338,13 +338,19 @@ function codela_sf_footer(): string {
     }
     $html .= '</div>';
 
-    if ( $privacy_url || $terms_url ) {
+    // The state's register of shopping sites, once the owner has pasted its link into Codela.
+    $register_url = is_callable( [ '\Codela\Modules\Kvkk\Etbis', 'url' ] ) ? (string) \Codela\Modules\Kvkk\Etbis::url() : '';
+
+    if ( $privacy_url || $terms_url || $register_url ) {
         $html .= '<nav class="sf-footer-links" aria-label="' . esc_attr__( 'Legal links', 'codela-storefront' ) . '">';
         if ( $privacy_url ) {
             $html .= '<a href="' . esc_url( $privacy_url ) . '">' . esc_html__( 'Privacy', 'codela-storefront' ) . '</a>';
         }
         if ( $terms_url ) {
             $html .= '<a href="' . esc_url( $terms_url ) . '">' . esc_html__( 'Terms', 'codela-storefront' ) . '</a>';
+        }
+        if ( $register_url ) {
+            $html .= '<a href="' . esc_url( $register_url ) . '" target="_blank" rel="noopener noreferrer">ETBİS</a>';
         }
         $html .= '</nav>';
     }
