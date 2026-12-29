@@ -3,6 +3,11 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 29 Aralık 2026 — P1-85 Tema dağıtım kaydı
+
+- Tema 0.1.467 → 0.1.467, eklenti 1.2.67 → 1.2.67. [#384](https://github.com/muhammetdkaya/codela-storefront/pull/384) ana dala `f07b4fbd380c` ile girdi. [Dağıtım](https://github.com/muhammetdkaya/codela-storefront/actions/runs/52461061373) ve canlı sayfa doğrulaması geçti. Ardından Hesabım sayfası HTTP 200 döndürdü.
+- Yerel mağazada hatırlatma ve kazanılan indirim kontrol edildi. Canlı mağazada sipariş verilmedi. Hatırlatma, eklentinin P1-85 sepet verisini sağlamasına bağlıdır. Eklenti dağıtım kaydı kendi deposundadır. Müşteri sürümü gönderilmedi.
+
 ## 29 Aralık 2026 — P1-85 Sepette bir ürün eksik
 
 - Tema, kampanya adını ve hatırlatmayı WooCommerce sepet yanıtından alıp indirim satırında metin olarak gösterir. Eski eklentiyle alan boş kalır. Sepet tutarı ve ürün sayısı hesabı değişmedi.
