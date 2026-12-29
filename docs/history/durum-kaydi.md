@@ -3,6 +3,12 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 29 Aralık 2026 — P1-85 Sepette bir ürün eksik
+
+- Tema, kampanya adını ve hatırlatmayı WooCommerce sepet yanıtından alıp indirim satırında metin olarak gösterir. Eski eklentiyle alan boş kalır. Sepet tutarı ve ürün sayısı hesabı değişmedi.
+- Storefront ile yerelde blok ve klasik sepet sayfalarında adet 1 → 2 → 3 → 2 → 1 değiştirildi. İki üründe hatırlatma, üç üründe indirim göründü. 320, 393 ve 1280 pikselde açık ve koyu görünümler kontrol edildi.
+- Eklenti 1.2.67 ve tema 0.1.467 değişmedi. Gerçek işlem ve müşteri yayını yok. Dağıtım birleşme sonrasında doğrulanacak.
+
 ## 28 Aralık 2026 — Vitrin stili: sade, klasik, modern
 
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi. Görev: codela deposunda P1-70.

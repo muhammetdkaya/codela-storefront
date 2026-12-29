@@ -264,8 +264,7 @@ export function createCartController({ $, config, t, getCurrent, getDialog, open
         const coupons = (data.coupons || []).filter(coupon => off(coupon.totals || {}) > 0);
         // A page kept from before this line existed has no place for it.
         if (savings) {
-            savings.hidden = !coupons.length;
-            savings.replaceChildren(...coupons.map(coupon => {
+            const lines = coupons.map(coupon => {
                 const line = document.createElement('div');
                 const name = document.createElement('span');
                 const amount = document.createElement('strong');
@@ -275,7 +274,21 @@ export function createCartController({ $, config, t, getCurrent, getDialog, open
                 amount.textContent = '−' + money(off(coupon.totals), coupon.totals);
                 line.append(name, amount);
                 return line;
-            }));
+            });
+            // The active module supplies eligibility and copy on every cart response.
+            const rule = data.extensions?.['codela-basket-rules'];
+            if (data.items.length && typeof rule?.name === 'string' && rule.name &&
+                typeof rule.message === 'string' && rule.message) {
+                const line = document.createElement('div');
+                const name = document.createElement('span');
+                const message = document.createElement('strong');
+                name.textContent = rule.name;
+                message.textContent = rule.message;
+                line.append(name, message);
+                lines.push(line);
+            }
+            savings.hidden = !lines.length;
+            savings.replaceChildren(...lines);
         }
         $('#sf-subtotal').textContent = money(Math.max(0, subtotal - off(data.totals)),data.totals);
         if (cartVisible()) $('#sf-status').textContent = (data.errors || []).map(e => decode(e.message)).join(' ');

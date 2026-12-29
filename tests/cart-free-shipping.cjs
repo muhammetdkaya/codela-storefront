@@ -48,5 +48,27 @@ async function load(x,data) {
     await load(x,snapshot(1));
     assert.equal(x.nodes['#sf-cart-progress'].hidden,true,'Without plugin, no progress markup appears');
   }
+  {
+    const box={hidden:true,replaceChildren(...children){this.children=children;}};
+    const x=setup((ctx,nodes)=>{
+      nodes['#sf-cart-savings']=box;
+      ctx.document.createElement=tag=>({tag,append(...children){this.children=children;}});
+    });
+    const data=snapshot(2);
+    data.extensions={'codela-basket-rules':{name:'3 al 2 öde · A & B',message:'1 ürün daha ekle'}};
+    await load(x,data);
+    assert.equal(box.hidden,false,'Show the one-away offer in the existing savings area');
+    assert.equal(box.children.length,1);
+    assert.deepEqual(box.children[0].children.map(node=>node.textContent),['3 al 2 öde · A & B','1 ürün daha ekle']);
+    assert.equal(x.requests.length,1,'Do not fetch the rule separately');
+    const next=snapshot(3);
+    next.coupons=[{code:'3 al 2 öde',totals:{total_discount:'100'}}];
+    const pending=x.controller.refresh();await tick();x.answer(1,next);await pending;
+    assert.equal(box.children.length,1);
+    assert.equal(box.children[0].children[1].textContent,'−100','Savings replace the reminder');
+    const empty={...snapshot(0),extensions:data.extensions};
+    const clear=x.controller.refresh();await tick();x.answer(2,empty);await clear;
+    assert.equal(box.hidden,true,'Ignore stale suggestions in an empty basket');
+  }
   console.log('Theme-owned free-shipping cart integration contracts passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
