@@ -200,10 +200,11 @@ function codela_sf_pk_assert( WP_REST_Request $request ) {
     $credentials[ $id ]['last_used'] = time();
     update_user_meta( $user_id, '_codela_sf_passkeys', $credentials );
     wp_set_current_user( $user_id );
-    // A privileged account is never remembered beyond the browser session.
-    // User verification, the origin-bound signature and one-time challenge
-    // are still required before WordPress creates its real auth cookie.
-    wp_set_auth_cookie( $user_id, ! codela_sf_pk_privileged_user( $user ), is_ssl() );
+    // Remembered for WordPress's own 14 days, administrators included (owner's
+    // decision, 30 December 2026): phones drop a session cookie when they suspend
+    // the browser. User verification, the origin-bound signature and one-time
+    // challenge are still required before WordPress creates its real auth cookie.
+    wp_set_auth_cookie( $user_id, true, is_ssl() );
     do_action( 'wp_login', $user->user_login, $user );
     return rest_ensure_response( [ 'ok' => true, 'account_url' => wc_get_page_permalink( 'myaccount' ) ] );
 }

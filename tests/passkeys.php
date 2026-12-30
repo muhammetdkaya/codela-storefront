@@ -131,7 +131,8 @@ check(codela_sf_pk_credentials(17)===[],'all credentials revoked');
 check(get_option(codela_sf_pk_option($credential),false)===false,'credential index removed');
 check(codela_sf_pk_assert(req(assertion($credential,$pair,$auth))) instanceof WP_Error,'revoked credential denied');
 // A privileged administrator can enroll a dedicated origin-bound passkey,
-// then sign in without making a permanent remembered administrator session.
+// then stay signed in on that device like a customer (owner's decision,
+// 30 December 2026): phones drop session cookies when they suspend a browser.
 // This does not add PIN enrollment to privileged accounts.
 $GLOBALS['u']=$admin;
 $adminPair=openssl_pkey_new(['private_key_type'=>OPENSSL_KEYTYPE_EC,'curve_name'=>'prime256v1']);
@@ -161,8 +162,8 @@ $adminLogin=codela_sf_pk_assert(req(['requestId'=>$adminRequest['requestId'],'id
     'userHandle'=>get_user_meta(18,'_codela_sf_pk_handle',true),
 ]]));
 check(($adminLogin['ok']??false)===true,'administrator WebAuthn assertion logs into real WordPress');
-check($GLOBALS['login']['cookie']===[18,false,true],
-    'administrator passkey creates a secure session cookie, not persistent remember-me');
+check($GLOBALS['login']['cookie']===[18,true,true],
+    'administrator passkey is remembered on a secure cookie, not lost with the browser session');
 check(($GLOBALS['login']['hook'][0]??'')==='siteadmin','WordPress admin login hook fires');
 check(codela_sf_pk_assert(req(['requestId'=>$adminRequest['requestId'],'id'=>$adminCredential,'response'=>[]]))
     instanceof WP_Error,'administrator challenge cannot be replayed');

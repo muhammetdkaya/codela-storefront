@@ -97,3 +97,23 @@ check(codela_sf_public_login_destination(['redirect_to'=>'https://store.test/wp-
 $GLOBALS['https']=false;
 check($filter($native,'',false)===$account,'Insecure Site Kit configuration does not select provider');
 echo "Official Site Kit credential route compatibility passed\\n";
+
+// Woo prints an unticked "remember me" box. Unticked means a session cookie, which
+// phones drop when they suspend the browser: the box starts ticked, the choice stays.
+function remember_row(array $post,string $form='<input name="rememberme" type="checkbox" id="rememberme" value="forever" />'):string{
+    $_POST=$post;
+    ob_start();
+    foreach($GLOBALS['hooks']['woocommerce_login_form']??[] as $fn){$fn();}
+    echo '<p class="before">x</p>'.$form;
+    foreach($GLOBALS['hooks']['woocommerce_login_form_end']??[] as $fn){$fn();}
+    return ob_get_clean();
+}
+$levels=ob_get_level();
+check(preg_match('/<input\b(?=[^>]*name="rememberme")[^>]*\schecked\b/',remember_row([]))===1,'Remember me starts ticked');
+check(str_contains(remember_row([]),'<p class="before">x</p>'),'The rest of the login form is unchanged');
+check(!str_contains(remember_row(['login'=>'Log in','username'=>'a']),'checked'),'A box the person unticked stays unticked after a failed login');
+check(str_contains(remember_row(['login'=>'Log in','rememberme'=>'forever']),'checked'),'A box left ticked stays ticked after a failed login');
+check(substr_count(remember_row([],'<input name="rememberme" type="checkbox" checked>'),'checked')===1,'A box that is already ticked is left alone');
+check(ob_get_level()===$levels,'No output buffer is left open');
+$_POST=[];
+echo "Remember me default passed\n";

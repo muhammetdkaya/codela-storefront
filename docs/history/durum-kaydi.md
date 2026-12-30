@@ -3,6 +3,15 @@
 Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt en üstte. Kalıcı kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır. Daha eski arşivler: [AGENTS-history-2026-10-12.md](../../AGENTS-history-2026-10-12.md), [AGENTS-history-2026-10-14.md](../../AGENTS-history-2026-10-14.md). Ayrıntılı teknik geçmiş: [storefront-theme.md](../storefront-theme.md).
 
 
+## 30 Aralık 2026 — P1-98 Telefonda kendiliğinden çıkış
+
+- Bileşen: tema 0.1.467, sürüm yükseltilmedi. Eklenti değişmedi. Görev: codela deposunda P1-98.
+- Neden: yönetici ve mağaza yöneticisi cihaz doğrulamasıyla (Face ID, parmak izi) girince, şifreyle girişte de "Beni hatırla" işaretlenmeyince giriş yalnız tarayıcı açık kaldığı sürece saklanıyordu. Telefon tarayıcıyı arka planda kapatınca giriş kaybolabilir.
+- Karar (Muhammet, 30 Aralık 2026): yönetici girişi de 14 gün açık kalır. "Beni hatırla" kutusu işaretli gelir; işareti kaldıranın seçimi, hatalı girişten sonra da korunur.
+- Doğrulama: `tests/passkeys.php` ve `tests/account-smart.php` önce hatayı yakaladı, düzeltmeden sonra geçti. Yerel mağazada yönetici ve mağaza yöneticisiyle şifre ve sanal cihaz doğrulaması denendi: kalıcı olmayan çerezler silinince panel açık kaldı; kutu kaldırılınca giriş istendi. Giriş sayfasına 320, 393 ve 1280 pikselde bakıldı.
+- Denenmedi: gerçek iPhone.
+- Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
+
 ## 29 Aralık 2026 — P1-85 Tema dağıtım kaydı
 
 - Tema 0.1.467 → 0.1.467, eklenti 1.2.67 → 1.2.67. [#384](https://github.com/muhammetdkaya/codela-storefront/pull/384) ana dala `f07b4fbd380c` ile girdi. [Dağıtım](https://github.com/muhammetdkaya/codela-storefront/actions/runs/52461061373) ve canlı sayfa doğrulaması geçti. Ardından Hesabım sayfası HTTP 200 döndürdü.

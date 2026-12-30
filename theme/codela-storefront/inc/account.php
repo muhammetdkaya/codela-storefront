@@ -214,6 +214,27 @@ function codela_sf_login_is_admin_destination( $redirect ): bool {
     return is_string( $path ) && ( str_contains( $path, '/wp-admin/' ) || str_ends_with( $path, '/wp-admin' ) );
 }
 
+/** "Remember me" starts ticked: without it the sign-in is a session cookie, which
+ * phones drop when they suspend the browser. WooCommerce has no filter for the box,
+ * so only the part of its form that holds it is read. After a failed sign-in the
+ * person's own choice stays.
+ */
+add_action( 'woocommerce_login_form', static function (): void {
+    ob_start();
+    $GLOBALS['codela_sf_remember_level'] = ob_get_level();
+}, PHP_INT_MAX );
+add_action( 'woocommerce_login_form_end', static function (): void {
+    $level = $GLOBALS['codela_sf_remember_level'] ?? 0;
+    unset( $GLOBALS['codela_sf_remember_level'] );
+    if ( ! $level || ob_get_level() !== $level ) { return; }
+    $html = (string) ob_get_clean();
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only repeats the state of a box.
+    if ( ! isset( $_POST['login'] ) || isset( $_POST['rememberme'] ) ) {
+        $html = (string) preg_replace( '/<input\b(?=[^>]*\bname="rememberme")(?![^>]*\schecked\b)/', '<input checked', $html );
+    }
+    echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- WooCommerce's own form.
+}, PHP_INT_MIN );
+
 /** Storefront authentication lives on WooCommerce My Account, not wp-login.php.
  * Keep WordPress's administrative login, reauthentication, password recovery,
  * logout and external identity callbacks fully operational.
