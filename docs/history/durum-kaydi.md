@@ -8,7 +8,7 @@ Tarihli sürüm, doğrulama ve yayın kayıtları burada tutulur; en yeni kayıt
 - Bileşen: tema 0.1.467, sürüm yükseltilmedi. Eklenti değişmedi. Görev: codela deposunda P1-98.
 - Neden: yönetici ve mağaza yöneticisi cihaz doğrulamasıyla (Face ID, parmak izi) girince, şifreyle girişte de "Beni hatırla" işaretlenmeyince giriş yalnız tarayıcı açık kaldığı sürece saklanıyordu. Telefon tarayıcıyı arka planda kapatınca giriş kaybolabilir.
 - Karar (Muhammet, 30 Aralık 2026): yönetici girişi de 14 gün açık kalır. "Beni hatırla" kutusu işaretli gelir; işareti kaldıranın seçimi, hatalı girişten sonra da korunur.
-- Doğrulama: `tests/passkeys.php` ve `tests/account-smart.php` önce hatayı yakaladı, düzeltmeden sonra geçti. Yerel mağazada yönetici ve mağaza yöneticisiyle şifre ve sanal cihaz doğrulaması denendi: kalıcı olmayan çerezler silinince panel açık kaldı; kutu kaldırılınca giriş istendi. Giriş sayfasına 320, 393 ve 1280 pikselde bakıldı.
+- Doğrulama: `tests/passkeys.php` ve `tests/account-smart.php` önce hatayı yakaladı, düzeltmeden sonra geçti. Yerel mağazada yönetici ve mağaza yöneticisiyle şifre ve sanal cihaz doğrulaması denendi: kalıcı olmayan çerezler silinince giriş korundu, yöneticide panel açıldı; kutu kaldırılınca giriş istendi. Giriş sayfasına 320, 393 ve 1280 pikselde bakıldı.
 - Denenmedi: gerçek iPhone.
 - Yayın: main'e girince codela.dev'e gider. Müşteri kanalı değişmedi.
 
